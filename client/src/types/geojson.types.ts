@@ -1,3 +1,7 @@
 export default interface CountryFeatureProperties {
-  ADM0_A3?: string;
-};
+  iso3?: string;
+  minLng?: number;
+  minLat?: number;
+  maxLng?: number;
+  maxLat?: number;
+}

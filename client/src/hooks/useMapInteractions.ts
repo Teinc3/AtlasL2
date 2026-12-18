@@ -1,14 +1,16 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
 import { useAtlasContext } from '../context';
-import { getFeatureBounds } from '../utils';
+import { COUNTRIES_SOURCE_ID } from '../utils';
 
-import type { Feature, Geometry } from 'geojson';
-import type { PickingInfo } from '@deck.gl/core';
-import type { MapRef } from 'react-map-gl/maplibre';
+import type { MapLayerMouseEvent, MapRef } from 'react-map-gl/maplibre';
 import type { CountryFeatureProperties, HoverState } from '../types';
 
+
+function getCountryProps(event: MapLayerMouseEvent): CountryFeatureProperties | undefined {
+	return event.features?.[0]?.properties as CountryFeatureProperties | undefined;
+}
 
 export default function useMapInteractions(mapRef: RefObject<MapRef | null>) {
 	const {
@@ -27,52 +29,71 @@ export default function useMapInteractions(mapRef: RefObject<MapRef | null>) {
 	});
 
 	const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-	const currentHoveredCountryRef = useRef<string | null>(null);
+	const hoveredCountryRef = useRef<string | null>(null);
 	const isMovingRef = useRef<boolean>(false);
 
-	const closeHoverPanel = useCallback(() => {
-		setHoverInfo((prev) => ({ ...prev, isVisible: false, isLocked: false, countryId: null }));
-		currentHoveredCountryRef.current = null;
+	const clearHoverTimer = useCallback(() => {
 		if (hoverTimerRef.current) {
 			clearTimeout(hoverTimerRef.current);
+			hoverTimerRef.current = null;
 		}
 	}, []);
 
-	const handleHover = useCallback((info: PickingInfo<Feature<Geometry, CountryFeatureProperties>>) => {
+	useEffect(() => clearHoverTimer, [clearHoverTimer]);
+
+	const setHoverFeatureState = useCallback((nextId: string | null) => {
+		const prevId = hoveredCountryRef.current;
+		if (prevId === nextId) {
+			return;
+		}
+		const map = mapRef.current?.getMap();
+		if (map?.getSource(COUNTRIES_SOURCE_ID)) {
+			if (prevId) {
+				map.setFeatureState({ source: COUNTRIES_SOURCE_ID, id: prevId }, { hover: false });
+			}
+			if (nextId) {
+				map.setFeatureState({ source: COUNTRIES_SOURCE_ID, id: nextId }, { hover: true });
+			}
+			map.getCanvas().style.cursor = nextId ? 'pointer' : '';
+		}
+		hoveredCountryRef.current = nextId;
+	}, [mapRef]);
+
+	const closeHoverPanel = useCallback(() => {
+		setHoverFeatureState(null);
+		clearHoverTimer();
+		setHoverInfo((prev) => ({ ...prev, isVisible: false, isLocked: false, countryId: null }));
+	}, [setHoverFeatureState, clearHoverTimer]);
+
+	const handleMouseOut = useCallback(() => {
+		setHoverFeatureState(null);
+		clearHoverTimer();
+		setHoverInfo((prev) => (prev.isLocked ? prev : { ...prev, isVisible: false, countryId: null }));
+	}, [setHoverFeatureState, clearHoverTimer]);
+
+	const handleMouseMove = useCallback((event: MapLayerMouseEvent) => {
 		if (isMovingRef.current) {
 			return;
 		}
 
-		const { object, x, y } = info;
-		const countryId = object?.properties?.ADM0_A3 || null;
+		const props = getCountryProps(event);
+		const countryId = typeof props?.iso3 === 'string' ? props.iso3 : null;
+		if (!countryId) {
+			handleMouseOut();
+			return;
+		}
 
-		setHoverInfo((prev) => {
-			if (prev.isLocked && !countryId) {
-				return prev;
-			}
+		if (countryId !== hoveredCountryRef.current) {
+			setHoverFeatureState(countryId);
+			clearHoverTimer();
+			hoverTimerRef.current = setTimeout(() => {
+				setHoverInfo((state) => ({ ...state, isVisible: true, isLocked: true }));
+			}, 1500);
+		}
 
-			if (countryId !== currentHoveredCountryRef.current) {
-				if (hoverTimerRef.current) {
-					clearTimeout(hoverTimerRef.current);
-				}
-				currentHoveredCountryRef.current = countryId;
-
-				if (countryId) {
-					hoverTimerRef.current = setTimeout(() => {
-						setHoverInfo((state) => ({ ...state, isVisible: true, isLocked: true }));
-					}, 1500);
-				} else {
-					return { ...prev, isVisible: false, countryId: null, isLocked: false };
-				}
-			}
-
-			if (!prev.isLocked) {
-				return { ...prev, x, y, countryId, isVisible: false };
-			}
-
-			return prev;
-		});
-	}, []);
+		const { x, y } = event.point;
+		setHoverInfo((prev) => (prev.isLocked ? prev : { ...prev, x, y, countryId, isVisible: false }));
+	}, [handleMouseOut, setHoverFeatureState, clearHoverTimer]);
 
 	const handleMapInteractionStart = useCallback(() => {
 		isMovingRef.current = true;
@@ -83,50 +104,41 @@ export default function useMapInteractions(mapRef: RefObject<MapRef | null>) {
 		isMovingRef.current = false;
 	}, []);
 
-	const handleClick = useCallback((info: PickingInfo<Feature<Geometry, CountryFeatureProperties>>) => {
-		const { object, coordinate } = info;
-		const countryId = object?.properties?.ADM0_A3 || null;
+	const handleClick = useCallback((event: MapLayerMouseEvent) => {
+		const props = getCountryProps(event);
+		const countryId = typeof props?.iso3 === 'string' ? props.iso3 : null;
 
 		closeHoverPanel();
-
-		if (countryId) {
-			const targetCountryID = countryId;
-			setFocusedCountryId(countryId);
-
-			if (selectedCountries.includes(targetCountryID)) {
-				removeCountry(targetCountryID);
-			} else {
-				const hadNoCountriesSelected = selectedCountries.length === 0;
-				addCountry(targetCountryID);
-
-				if (hadNoCountriesSelected && mapRef.current) {
-					const bounds = object ? getFeatureBounds(object.geometry) : null;
-
-					if (bounds) {
-						mapRef.current.fitBounds(bounds, { padding: 60, duration: 1200 });
-					} else if (coordinate) {
-						mapRef.current.flyTo({
-							center: [coordinate[0], coordinate[1]],
-							zoom: 4,
-							duration: 1200,
-						});
-					}
-				}
-			}
+		if (!countryId) {
+			return;
 		}
-	}, [
-		selectedCountries,
-		addCountry,
-		removeCountry,
-		setFocusedCountryId,
-		mapRef,
-		closeHoverPanel,
-	]);
+
+		setFocusedCountryId(countryId);
+		if (selectedCountries.includes(countryId)) {
+			removeCountry(countryId);
+			return;
+		}
+
+		const hadNoCountriesSelected = selectedCountries.length === 0;
+		addCountry(countryId);
+
+		if (
+			hadNoCountriesSelected && mapRef.current &&
+			Number.isFinite(props?.minLng) && Number.isFinite(props?.minLat) &&
+			Number.isFinite(props?.maxLng) && Number.isFinite(props?.maxLat)
+		) {
+			mapRef.current.fitBounds(
+				[[props!.minLng!, props!.minLat!], [props!.maxLng!, props!.maxLat!]],
+				{ padding: 60, duration: 1200 },
+			);
+		}
+	}, [selectedCountries, addCountry, removeCountry, setFocusedCountryId, mapRef, closeHoverPanel]);
 
 	return {
 		hoverInfo,
 		setHoverInfo,
-		handleHover,
+		handleMouseMove,
+		handleMouseOut,
 		handleClick,
 		handleMapInteractionStart,
 		handleMapInteractionEnd,

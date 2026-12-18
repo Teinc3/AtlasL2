@@ -1,59 +1,59 @@
-import { useMemo, useRef } from "react";
-import { Map, useControl, MapRef } from "react-map-gl/maplibre";
-import { GeoJsonLayer } from '@deck.gl/layers';
-import { MapboxOverlay } from '@deck.gl/mapbox';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Layer, Map, Source } from "react-map-gl/maplibre";
+import type { MapRef, MapSourceDataEvent } from "react-map-gl/maplibre";
 
 import { SelectPanel, InfoPanel, HoverPanel } from "./components/panels";
 import { useMapInteractions } from "./hooks";
 import { useAtlasContext } from "./context";
-import { formatRegionName, getCommunicabilityColor, getElevation } from "./utils";
+import {
+  COUNTRIES_BORDER_LAYER,
+  COUNTRIES_FILL_LAYER,
+  COUNTRIES_FILL_LAYER_ID,
+  COUNTRIES_HOVER_LAYER,
+  COUNTRIES_SOURCE_ID,
+  formatRegionName,
+  syncCountryFeatureStates,
+} from "./utils";
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './App.css'
 
-import type { MapboxOverlayProps } from "@deck.gl/mapbox";
-import type { CountryFeatureProperties, HoverState } from "./types";
-
-
-function DeckGLOverlay(props: MapboxOverlayProps) {
-  const overlay = useControl<MapboxOverlay>(() => new MapboxOverlay(props));
-  overlay.setProps(props);
-  return null;
-}
+import type { HoverState } from "./types";
 
 
 export default function App() {
   const mapRef = useRef<MapRef>(null);
+  const [isSourceReady, setIsSourceReady] = useState(false);
+  const styledIdsRef = useRef<Set<string>>(new Set());
+
   const { countryMetadata, reach, selectedCountries } = useAtlasContext();
   const {
     hoverInfo,
     setHoverInfo,
-    handleHover,
+    handleMouseMove,
+    handleMouseOut,
     handleClick,
     handleMapInteractionStart,
     handleMapInteractionEnd,
     closeHoverPanel
   } = useMapInteractions(mapRef);
 
-  const layers = useMemo(() => [new GeoJsonLayer<CountryFeatureProperties>({
-    id: 'country-fill-layer',
-    data: 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson',
-    filled: true,
-    stroked: false,
-    extruded: true,
-    wireframe: false,
-    getFillColor: feature => getCommunicabilityColor(feature, reach, selectedCountries),
-    getElevation: feature => getElevation(feature, countryMetadata, reach, selectedCountries),
-    updateTriggers: {
-      getFillColor: [reach, selectedCountries],
-      getElevation: [reach, countryMetadata, selectedCountries],
-    },
-    autoHighlight: true,
-    highlightColor: [168, 85, 247, 50],
-    pickable: true,
-    onHover: handleHover,
-    onClick: handleClick
-  })], [countryMetadata, reach, selectedCountries, handleHover, handleClick]);
+  const handleSourceData = useCallback((event: MapSourceDataEvent) => {
+    if (event.sourceId === COUNTRIES_SOURCE_ID) {
+      setIsSourceReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isSourceReady) {
+      return;
+    }
+    const map = mapRef.current?.getMap();
+    if (!map || !map.getSource(COUNTRIES_SOURCE_ID)) {
+      return;
+    }
+    styledIdsRef.current = syncCountryFeatureStates(map, reach, selectedCountries, styledIdsRef.current);
+  }, [reach, selectedCountries, isSourceReady]);
 
   const hoveredCountryID = hoverInfo.countryId;
   const hoveredCountry = hoveredCountryID ? countryMetadata[hoveredCountryID] : undefined;
@@ -74,19 +74,29 @@ export default function App() {
             zoom: 1.65,
             pitch: 0
           }}
+          interactiveLayerIds={[COUNTRIES_FILL_LAYER_ID]}
+          onSourceData={handleSourceData}
+          onMouseMove={handleMouseMove}
+          onMouseOut={handleMouseOut}
+          onClick={handleClick}
           onMoveStart={handleMapInteractionStart}
           onMoveEnd={handleMapInteractionEnd}
-          onZoomStart={handleMapInteractionStart}
-          onZoomEnd={handleMapInteractionEnd}
-          onPitchStart={handleMapInteractionStart}
-          onPitchEnd={handleMapInteractionEnd}
           bearing={0}
-          maxPitch={30}
+          maxPitch={0}
           attributionControl={{
             compact: false
           }}
         >
-          <DeckGLOverlay layers={layers} />
+          <Source
+            id={COUNTRIES_SOURCE_ID}
+            type="geojson"
+            data={`${import.meta.env.BASE_URL}geo/world-50m.geo.json`}
+            promoteId="iso3"
+          >
+            <Layer {...COUNTRIES_FILL_LAYER} beforeId="place_continent" />
+            <Layer {...COUNTRIES_HOVER_LAYER} beforeId="place_continent" />
+            <Layer {...COUNTRIES_BORDER_LAYER} beforeId="place_continent" />
+          </Source>
         </Map>
       </div>
       <div className="uiOverlay">

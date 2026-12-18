@@ -4,7 +4,6 @@ An interactive data engineering project showcasing linguistic communicability of
 
 ## Stack
 - React
-- Deck.gl
 - MapLibre GL
 - TypeScript
 
