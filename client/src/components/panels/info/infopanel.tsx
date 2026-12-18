@@ -22,8 +22,8 @@ export default function InfoPanel(props: BasePanelProps) {
       onMouseEnter={props.onMouseEnter}
       onMouseLeave={props.onMouseLeave}
     >
-      <button className="icon-btn" onClick={() => setIsOpen(!isOpen)}>
-        {isOpen ? '—' : 'i'}
+      <button className="icon-btn" aria-label={isOpen ? "Collapse details" : "Open details"} onClick={() => setIsOpen(!isOpen)}>
+        {isOpen ? '−' : 'i'}
       </button>
 
       <div className="infoPanelContent">

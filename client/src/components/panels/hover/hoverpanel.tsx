@@ -35,16 +35,13 @@ export default function HoverPanel(props: HoverPanelProps) {
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      {/* Invisible safe zone padding for smooth mouse traversal */}
-      <div className="hoverPanelSafeZone" />
-
       <div className="hoverPanelContainer">
         <div className="hoverHeader">
           <div className="hoverHeaderGroup">
             <span className="hoverFlag">{flag ?? '🏳️'}</span>
             <h3 className="hoverCountryName">{countryName}</h3>
           </div>
-          <button className="hoverCloseBtn" onClick={onClose}>—</button>
+          <button className="icon-btn hoverCloseBtn" aria-label="Close" onClick={onClose}>×</button>
         </div>
         
         <div className="hoverDetails">
@@ -65,7 +62,7 @@ export default function HoverPanel(props: HoverPanelProps) {
           {communicabilityIndex !== undefined && (
             <div className="hoverRow">
               <span className="hoverLabel">Communicability:</span>
-              <span className="hoverValue">{(communicabilityIndex * 100).toFixed(1)}</span>
+              <span className="hoverValue">{(communicabilityIndex * 100).toFixed(1)}%</span>
             </div>
           )}
         </div>

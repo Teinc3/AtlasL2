@@ -34,6 +34,19 @@ function getPopulationHeight(population: number): number {
 }
 
 
+const STOPS: [number, number, number][] = [
+  [70, 35, 122], [131, 49, 141], [196, 77, 109], [236, 139, 60], [247, 216, 75],
+];
+
+function interpolateColor(value: number) {
+  const s = Math.max(0, Math.min(1, value)) * (STOPS.length - 1);
+  const i = Math.min(Math.floor(s), STOPS.length - 2), t = s - i;
+  return [0, 1, 2].map(
+    (k) => Math.round(STOPS[i][k] + (STOPS[i + 1][k] - STOPS[i][k]) * t)
+  ).concat(215) as [number, number, number, number];
+}
+
+
 export function getCommunicabilityColor(
   feature: Feature<Geometry, CountryFeatureProperties>,
   reach: ReachResponse | null,
@@ -44,15 +57,11 @@ export function getCommunicabilityColor(
 
   if (communicabilityIndex === undefined) {
     return countryID && reach === null && selectedCountries.includes(countryID)
-      ? [255, 255, 255, 150]
+      ? [168, 85, 247, 150]
       : [0, 0, 0, 0];
   }
 
-  // piecewise 10H for better saturation
-  const red = Math.round(255 * Math.min(1, 2 * (1 - communicabilityIndex)));
-  const green = Math.round(255 * Math.min(1, 2 * communicabilityIndex));
-
-  return [red, green, 0, 160];
+  return interpolateColor(communicabilityIndex);
 }
 
 export function getElevation(

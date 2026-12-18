@@ -1,7 +1,7 @@
 import { useInfoScope } from "../../../hooks";
 import {
   buildSingleCountryOfficialLanguages, buildSingleCountryPrimaryScripts,
-  toCountryDisplayName, toLanguageDisplayName
+  formatRegionName, toCountryDisplayName, toLanguageDisplayName
 } from "../../../utils";
 import { 
   formatCompactPopulation, formatGapRecommendation, formatPPPBillions, formatPPPPerCapita
@@ -98,7 +98,7 @@ export function CountriesOnlyStateView() {
           <div className="statBlock">
             <h4>Region</h4>
             <div className="value metaValue">
-              {loading.metadata ? "Loading..." : (primaryCountry?.region ?? "N/A")}
+              {loading.metadata ? "Loading..." : formatRegionName(primaryCountry?.region)}
             </div>
           </div>
 
@@ -114,7 +114,7 @@ export function CountriesOnlyStateView() {
 
           {(primaryCountry?.gdp.ppp !== null || primaryCountry?.gdp.per_capita_ppp !== null) && (
             <>
-              <h4>GDP (PPP):</h4>
+              <h4>GDP (PPP)</h4>
               <ul className="breakdownList">
                 {primaryCountry?.gdp.ppp !== null && <li>{formatPPPBillions(primaryCountry?.gdp.ppp ?? null)}</li>}
                 {primaryCountry?.gdp.per_capita_ppp !== null && (
@@ -126,7 +126,7 @@ export function CountriesOnlyStateView() {
 
           {singleCountryOfficialLanguages.length > 0 && (
             <>
-              <h4>Official Languages:</h4>
+              <h4>Official Languages</h4>
               <ul className="breakdownList">
                 {singleCountryOfficialLanguages.map((languageName) => (
                   <li key={languageName}>{languageName}</li>
@@ -137,7 +137,7 @@ export function CountriesOnlyStateView() {
 
           {singleCountryPrimaryScripts.length > 0 && (
             <>
-              <h4>Primary Scripts:</h4>
+              <h4>Primary Scripts</h4>
               <ul className="breakdownList">
                 {singleCountryPrimaryScripts.map((scriptName) => (
                   <li key={scriptName}>{scriptName}</li>
@@ -177,8 +177,9 @@ export function LanguageViewState() {
     addLanguage, addCountry,
   } = context;
 
-  const reachableLoading = loading.reach || loading.explore;
-  const unreachableLoading = loading.reach || loading.explore;
+  const populationLoading = loading.reach || loading.explore;
+  const topRegions = reach?.topContributingRegions ?? [];
+  const maxRegionSpeakers = Math.max(...topRegions.map((entry) => entry.estimatedSpeakers), 1);
 
   return (
     <div className="infoState text-center">
@@ -186,7 +187,7 @@ export function LanguageViewState() {
 
       <div className="scoreDonut" style={{ '--score-pct': `${circleScorePct ?? 0}%` } as React.CSSProperties}>
         <div className="scoreDonutInner">
-          {loading.reach ? "..." : (circleScorePct !== null ? circleScorePct : "N/A")}
+          {loading.reach ? "..." : (circleScorePct !== null ? `${circleScorePct}%` : "N/A")}
         </div>
       </div>
       <div className="metricLabel">Communicability Index</div>
@@ -195,23 +196,16 @@ export function LanguageViewState() {
         <>
           <h4 className="text-left mt-4">Top Contributing Regions</h4>
           <div className="barChartPlaceholder">
-            {(reach?.topContributingRegions ?? []).length === 0 && <div className="barRow">No data yet.</div>}
-            {(reach?.topContributingRegions ?? []).map((entry) => (
+            {topRegions.length === 0 && <div className="barRow">No data yet.</div>}
+            {topRegions.map((entry) => (
               <div className="barRow" key={entry.countryID}>
-                <span className="barLabel">
-                  {renderSelectableLabel(
-                    toCountryDisplayName(entry.countryID, countryMetadata),
-                    entry.countryID,
-                    addCountry
-                  )}
+                <span className="barLabel" title={toCountryDisplayName(entry.countryID, countryMetadata)}>
+                  {renderSelectableLabel(toCountryDisplayName(entry.countryID, countryMetadata), entry.countryID, addCountry)}
                 </span>
                 <div className="barTrack">
-                  <div
-                    className="barFill"
-                    style={{ width: `${Math.min(100, entry.score * 92 + 8)}%` }}
-                  ></div>
+                  <div className="barFill" style={{ width: `${Math.max(4, (entry.estimatedSpeakers / maxRegionSpeakers) * 100)}%` }} />
                 </div>
-                <span className="barValue">{formatCompactPopulation(entry.estimatedSpeakers)}</span>
+                <span className="barValue">{formatCompactPopulation(entry.estimatedSpeakers)} ({Math.round(entry.score * 100)}%)</span>
               </div>
             ))}
           </div>
@@ -225,7 +219,7 @@ export function LanguageViewState() {
         <summary onClick={selectedLanguagesCount <= 1 ? (event) => event.preventDefault() : undefined}>
           <span className="expandableLabel">Reachable Population:</span>{' '}
           <span className="expandableValue">
-            {reachableLoading ? "Loading..." : formatCompactPopulation(regionalReachablePopulation)}
+            {populationLoading ? "Loading..." : formatCompactPopulation(regionalReachablePopulation)}
           </span>
         </summary>
         {selectedLanguagesCount > 1 && renderExploreLanguageBreakdown(
@@ -241,7 +235,7 @@ export function LanguageViewState() {
         <summary>
           <span className="expandableLabel">Unreachable Population:</span>{' '}
           <span className="expandableValue">
-            {unreachableLoading ? "Loading..." : formatCompactPopulation(regionalUnreachablePopulation)}
+            {populationLoading ? "Loading..." : formatCompactPopulation(regionalUnreachablePopulation)}
           </span>
         </summary>
         {renderGapRecommendations(loading.gap, gap, languageMetadata, addLanguage)}

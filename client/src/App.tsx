@@ -6,7 +6,7 @@ import { MapboxOverlay } from '@deck.gl/mapbox';
 import { SelectPanel, InfoPanel, HoverPanel } from "./components/panels";
 import { useMapInteractions } from "./hooks";
 import { useAtlasContext } from "./context";
-import { getCommunicabilityColor, getElevation } from "./utils";
+import { formatRegionName, getCommunicabilityColor, getElevation } from "./utils";
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './App.css'
@@ -49,7 +49,7 @@ export default function App() {
       getElevation: [reach, countryMetadata, selectedCountries],
     },
     autoHighlight: true,
-    highlightColor: [255, 255, 255, 50],
+    highlightColor: [168, 85, 247, 50],
     pickable: true,
     onHover: handleHover,
     onClick: handleClick
@@ -69,9 +69,9 @@ export default function App() {
           ref={mapRef}
           mapStyle={`${import.meta.env.BASE_URL}basemap-data.style.json`}
           initialViewState={{
-            longitude: 22,
-            latitude: 27,
-            zoom: 1.8,
+            longitude: 15,
+            latitude: 22,
+            zoom: 1.65,
             pitch: 0
           }}
           onMoveStart={handleMapInteractionStart}
@@ -92,6 +92,17 @@ export default function App() {
       <div className="uiOverlay">
         <SelectPanel onMouseEnter={closeHoverPanel} />
         <InfoPanel onMouseEnter={closeHoverPanel} />
+        {reach !== null && (
+          <div className="choroplethLegend" aria-label="Communicability reach legend">
+            <span>Reach</span>
+            <div className="legendBar" />
+            <div className="legendScale">
+              <span>0%</span>
+              <span>50%</span>
+              <span>100%</span>
+            </div>
+          </div>
+        )}
         <HoverPanel 
           isVisible={hoverInfo.isVisible}
           x={hoverInfo.x}
@@ -99,7 +110,7 @@ export default function App() {
           countryName={hoveredCountry?.name ?? (hoveredCountryID ?? 'Unknown Country')}
           population={hoveredCountry?.population ?? 0}
           communicablePopulation={hoveredCommunicablePopulation}
-          continent={hoveredCountry?.region ?? 'Unknown Region'}
+          continent={formatRegionName(hoveredCountry?.region)}
           flag={hoveredCountry?.flag}
           communicabilityIndex={hoveredReach}
           onClose={closeHoverPanel}

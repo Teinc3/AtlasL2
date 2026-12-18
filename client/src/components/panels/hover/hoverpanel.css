@@ -4,14 +4,8 @@
 }
 
 .hoverPanelContainer {
-  width: 200px;
-  background: var(--panel-bg);
-  backdrop-filter: var(--blur-medium, blur(4px));
-  border: var(--panel-border);
-  border-radius: 12px;
-  padding: 16px;
-  color: white;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  width: 220px;
+  padding: 12px 14px;
   user-select: none;
 }
 
@@ -19,8 +13,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding-bottom: 8px;
 }
 
@@ -31,21 +25,8 @@
 }
 
 .hoverCloseBtn {
-  background: transparent;
-  border: none;
-  font-size: 1.25rem;
-  color: var(--text-light, #aaa);
-  cursor: pointer;
-  padding: 0 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.15s ease;
-  transform: translateY(-3px);
-}
-
-.hoverCloseBtn:hover {
-  color: white;
+  width: 24px;
+  color: var(--text-muted);
 }
 
 .hoverFlag {
@@ -54,7 +35,7 @@
 
 .hoverCountryName {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--primary);
 }
@@ -68,10 +49,11 @@
 .hoverRow {
   display: flex;
   justify-content: space-between;
+  font-size: 0.82rem;
 }
 
 .hoverLabel {
-  color: #aaa;
+  color: var(--text-muted);
 }
 
 .hoverValue {

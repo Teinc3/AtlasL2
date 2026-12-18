@@ -18,3 +18,28 @@
 .uiOverlay > * {
   pointer-events: auto;
 }
+
+.choroplethLegend {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.legendBar {
+  width: 160px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #46237A, #83318D, #C44D6D, #EC8B3C, #F7D84B);
+}
+
+.legendScale {
+  display: flex;
+  justify-content: space-between;
+}

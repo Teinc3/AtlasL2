@@ -11,37 +11,22 @@
   align-items: flex-end;
   align-self: flex-start;
   margin: var(--panel-margin);
-  color: white;
-  background: var(--panel-bg);
-  backdrop-filter: blur(2px);
-  border-radius: 28px;
-  border: var(--panel-border);
-  transition: border-radius 0.4s var(--morph-curve);
   transform-origin: top right;
 }
 
 .infoPanelContainer.open {
-  border-radius: 16px;
   max-height: calc(100dvh - (var(--panel-margin) * 2));
 }
 
 .infoPanelContent {
-  width: 0;
-  max-height: 0;
-  overflow: hidden;
-  padding: 0 24px;
-  box-sizing: border-box;
-  opacity: 0;
-  transition: max-height 0.5s var(--morph-curve), 
-              width 0.4s var(--morph-curve), 
-              opacity 0.3s var(--morph-curve), 
-              padding 0.4s var(--morph-curve);
+  padding: 0 20px;
 }
 
 .infoPanelContainer.open .infoPanelContent {
-  width: 400px;
+  width: 344px;
+  max-width: calc(100dvw - 32px);
   max-height: none;
-  padding: 0 24px 24px 24px;
+  padding: 0 20px 20px 20px;
   opacity: 1;
   display: flex;
   flex-direction: column;
@@ -65,11 +50,6 @@
   width: 100%;
 }
 
-.stateWrapper.active .stateContent {
-  opacity: 1;
-  transition: opacity 0.4s var(--morph-curve) 0.1s;
-}
-
 /* Common Typography & Layout */
 .text-center {
   text-align: center;
@@ -86,18 +66,17 @@
 .infoState h2 {
   margin: 0;
   color: var(--primary);
+  font-size: 1.25rem;
 }
 
 .infoState h3 {
   margin: 0 0 1rem 0;
-  color: var(--dimmed-white);
-  font-size: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .infoState h4 {
-  margin: 1.25rem 0 1rem;
-  color: #aaa;
-  font-size: 0.9rem;
+  margin: 1rem 0 0.5rem;
 }
 
 .infoState ul {
@@ -105,8 +84,7 @@
 }
 
 .infoState li {
-  margin-bottom: 0.5rem;
-  padding-left: 0.8rem;
+  margin-bottom: 0.25rem;
 }
 
 .infoState p {
@@ -115,7 +93,7 @@
 
 /* State 0: Helper */
 .helperState p {
-  color: #aaa;
+  color: var(--text-muted);
   font-style: italic;
   text-align: center;
 }
@@ -124,12 +102,6 @@
 .statBlock {
   display: flex;
   flex-direction: column;
-}
-
-.statBlock .label {
-  color: #888;
-  font-size: 0.85rem;
-  margin-bottom: 0.5rem;
 }
 
 .statBlock .value {
@@ -142,30 +114,16 @@
 }
 
 /* States 2 & 3: Metrics & Charts */
-.bigMetric {
-  display: flex;
-  flex-direction: column;
-  margin: 24px 0;
-}
-
-.metricValue {
-  font-size: 3rem;
-  font-weight: bold;
-  color: var(--primary);
-}
-
 .metricLabel {
-  color: #aaa;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  margin: 1.5rem 0;
+  letter-spacing: 0.08em;
+  margin: 0 0 1.25rem;
 }
 
 .scoreDonut {
-  width: 150px;
-  height: 150px;
-  margin: 1.5rem auto;
-  background: conic-gradient(#2ebf6f var(--score-pct, 0%), #a32f2f 0);
+  width: 136px;
+  height: 136px;
+  margin: 1rem auto 0.75rem;
+  background: conic-gradient(var(--result) var(--score-pct, 0%), rgba(148, 163, 184, 0.18) 0);
   transition: --score-pct 220ms ease-out;
   border-radius: 50%;
   overflow: hidden;
@@ -174,47 +132,50 @@
 }
 
 .scoreDonutInner {
-  width: 108px;
-  height: 108px;
+  width: 102px;
+  height: 102px;
   border-radius: 50%;
-  background: #171a1f;
-  box-shadow: 0 0 0 2px #171a1f;
+  background: #0F1722;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
   display: grid;
   place-items: center;
-  font-size: 2.1rem;
+  font-size: 1.75rem;
   font-weight: bold;
-  color: var(--primary);
+  color: var(--result);
 }
 
 .breakdownList {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  list-style-type: none;
+  gap: 6px;
+  list-style: none;
   padding: 0;
   margin: 0;
-  list-style-type: disc;
-  list-style-position: inside;
+  font-size: 0.86rem;
 }
 
 .barChartPlaceholder {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 2rem;
+  gap: 10px;
+  margin-bottom: 1.25rem;
 }
 
 .barRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .barLabel {
-  width: 4.5rem;
+  width: 6.25rem;
+  flex-shrink: 0;
   text-align: left;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--dimmed-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .inlineActionLabel {
@@ -222,8 +183,6 @@
   border: none;
   padding: 0;
   margin: 0;
-  color: inherit;
-  font: inherit;
   text-align: inherit;
   cursor: pointer;
 }
@@ -236,33 +195,37 @@
 .barTrack {
   flex-grow: 1;
   min-width: 0;
-  height: 16px;
-  background: #545454;
-  border-radius: 8px;
+  height: 8px;
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
 }
 
 .barFill {
   height: 100%;
-  background: var(--primary);
-  border-radius: 8px;
+  background: var(--result);
+  border-radius: 999px;
+  transition: width 220ms ease-out;
 }
 
 .barValue {
-  width: 2.3rem;
+  width: auto;
+  min-width: 5.5rem;
   flex-shrink: 0;
   text-align: right;
-  font-size: 0.78rem;
-  color: #bbb;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .expandableSection {
-  margin-top: 1rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
   text-align: left;
 }
 
 .expandableSection summary {
   cursor: pointer;
-  color: #aaa;
+  color: var(--text-muted);
   margin-bottom: 8px;
 }
 
@@ -275,13 +238,12 @@
 }
 
 .expandableLabel {
-  color: #aaa;
-  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
   font-weight: 600;
 }
 
 .expandableValue {
-  color: #fff;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 700;
 }

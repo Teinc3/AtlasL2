@@ -4,43 +4,37 @@
   align-items: flex-start;
   align-self: flex-start;
   margin: 1rem;
-  color: white;
-  background: var(--panel-bg);
-  backdrop-filter: blur(4px);
-  border-radius: 8px;
-  outline: var(--panel-border);
   position: relative;
   z-index: 1;
-  transition: border-radius 0.4s var(--morph-curve), 
-              margin 0.4s var(--morph-curve);
   transform-origin: top left;
-}
-
-.selectPanelContainer.open {
-  margin: 0;
-  border-radius: 0 0 16px 0;
-}
-
-.shift-up {
-  transform: translateY(-3px);
 }
 
 .selectPanelHeader {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   width: 100%;
+}
+.selectPanelContainer.open .selectPanelHeader {
+  padding-bottom: 0.8rem;
 }
 
 .panelLogo {
   color: var(--primary);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   margin: 0;
-  padding-left: 24px;
+  padding: 0.6rem 1rem;
   white-space: nowrap;
   overflow: hidden;
   opacity: 0;
   max-width: 0;
   transition: max-width 0.4s var(--morph-curve), opacity 0.3s var(--morph-curve);
+}
+
+.panelLogo span {
+  color: var(--result);
 }
 
 .selectPanelContainer.open .panelLogo {
@@ -49,32 +43,24 @@
 }
 
 .selectPanelContent {
-  width: 0;
-  max-height: 0;
-  overflow: hidden;
-  padding: 0 24px;
-  box-sizing: border-box;
-  opacity: 0;
-  transition: max-height 0.5s var(--morph-curve), 
-              width 0.4s var(--morph-curve), 
-              opacity 0.3s var(--morph-curve), 
-              padding 0.4s var(--morph-curve);
+  padding: 0 1rem;
 }
 
 .selectPanelContainer.open .selectPanelContent {
-  width: 320px;
+  width: 288px;
+  max-width: calc(100dvw - 32px);
   max-height: 100vh;
-  padding: 0 24px 24px 24px;
+  padding: 0 1rem 1rem 1rem;
   opacity: 1;
   overflow: visible;
 }
 
 .section {
-  margin-bottom: 32px;
+  margin-bottom: 18px;
 }
 
 .section h3 {
-  color: var(--dimmed-white);
+  margin: 0 0 8px;
 }
 
 .modeRow {
@@ -86,22 +72,14 @@
 
 .modeLabel {
   color: var(--dimmed-white);
+  font-size: 0.82rem;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .modeSelect {
   flex: 1;
-  padding: 0.3rem 0 0.3rem 0.5rem;
-  background: var(--bg-dark);
-  color: white;
-  border: 1px solid #555;
-  border-radius: 6px;
-}
-
-.modeSelect:focus {
-  outline: none;
-  border-color: var(--primary);
+  padding: 6px 8px;
 }
 
 .chips {
@@ -111,23 +89,23 @@
 }
 
 .chip {
-  background: var(--primary);
-  color: white;
-  padding: 4px 10px;
-  border-radius: 12px;
+  background: rgba(168, 85, 247, 0.2);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  padding: 3px 9px;
+  border-radius: 999px;
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: Arial, sans-serif;
-  font-size: 90%;
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
 .chip button {
   background: none;
   border: none;
-  color: white;
+  color: var(--dimmed-white);
   cursor: pointer;
   padding: 0;
-  transform: translateY(-1px);
+  line-height: 1;
 }
 

@@ -1,27 +1,90 @@
 body {
   margin: 0;
-  overflow-y: hidden;
-  overflow-x: hidden;
-  background: #0e0e0e;
-  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+  background: #0B1118;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #F1F5F9;
 
-  --panel-border: 3px solid rgba(176, 139, 255, 0.80);
+  --panel-border: 1px solid rgba(226, 232, 240, 0.22);
   --morph-curve: cubic-bezier(0.4, 0, 0.2, 1);
-  --panel-bg: rgba(35, 35, 35, 0.95);
-  --primary: #9d4edd;
-  --bg-dark: #1a1a1a;
-  --dimmed-white: #ddd;
+  --panel-bg: rgba(15, 19, 30, 0.84);
+  --primary: #A855F7;
+  --result: #F5C842;
+  --bg-dark: rgba(7, 10, 18, 0.75);
+  --dimmed-white: #CBD5E1;
+  --text-muted: #94A3B8;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+input, select {
+  background: var(--bg-dark);
+  border: 1px solid rgba(203, 213, 225, 0.28);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.selectPanelContainer, .infoPanelContainer, .hoverPanelContainer, .choroplethLegend, .searchDropdownMenu {
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px) saturate(135%);
+  border: var(--panel-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.selectPanelContent, .infoPanelContent {
+  width: 0;
+  max-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: max-height 0.5s var(--morph-curve),
+              width 0.4s var(--morph-curve),
+              opacity 0.3s var(--morph-curve),
+              padding 0.4s var(--morph-curve);
+}
+
+.section h3, .infoState h4, .metricLabel {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .icon-btn {
-  width: 48px;
+  width: 40px;
   aspect-ratio: 1 / 1;
+  padding: 0;
   background: transparent;
   border: none;
-  font-size: 1.5rem;
-  color: white;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--dimmed-white);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.icon-btn:hover {
+  background: rgba(168, 85, 247, 0.14);
+  color: #F1F5F9;
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(15, 19, 30, 0.72) !important;
+  color: var(--text-muted) !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--dimmed-white) !important;
 }

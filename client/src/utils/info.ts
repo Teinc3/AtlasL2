@@ -5,6 +5,20 @@ import type {
 } from "@atlasl2/shared";
 
 
+const REGIONS: Record<string, string> = {
+  AF: "Africa",
+  AS: "Asia",
+  EU: "Europe",
+  NA: "North America",
+  OC: "Oceania",
+  SA: "South America",
+  AN: "Antarctica"
+};
+
+export function formatRegionName(code?: string | null): string {
+  return !code ? "N/A" : REGIONS[code] ?? code;
+}
+
 const compactPopulationFormatter = new Intl.NumberFormat("en", {
   notation: "compact",
   maximumFractionDigits: 1,

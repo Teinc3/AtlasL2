@@ -18,10 +18,9 @@ function filterAndSortOptions(
 	}
 
 	return options
-		.filter(({ leftLabel, rightLabel }) => {
+		.filter(({ id, leftLabel }) => {
 			const left = leftLabel.toLowerCase();
-			const right = rightLabel.toLowerCase();
-			return left.includes(trimmedQuery) || right.includes(trimmedQuery);
+			return left.includes(trimmedQuery) || id.toLowerCase().startsWith(trimmedQuery);
 		})
 		.sort((optionA, optionB) => {
 			const aLeft = optionA.leftLabel.toLowerCase();

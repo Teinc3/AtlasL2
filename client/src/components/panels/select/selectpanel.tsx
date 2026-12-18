@@ -61,11 +61,11 @@ export default function SelectPanel(props: BasePanelProps) {
     >
       <div className="selectPanelHeader">
         {isOpen && 
-          <h2 className="panelLogo">AtlasL2</h2>
+          <h2 className="panelLogo">Atlas<span>L2</span></h2>
         }
-        <button className="icon-btn shift-up" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? '—' : '☰'}
-          </button>
+        <button className="icon-btn" aria-label={isOpen ? "Collapse controls" : "Open controls"} onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? '−' : '☰'}
+        </button>
         </div>
       
       <div className="selectPanelContent">

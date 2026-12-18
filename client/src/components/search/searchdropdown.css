@@ -5,18 +5,8 @@
 
 .searchDropdown input {
   width: 100%;
-  padding: 10px;
-  margin-bottom: 0;
+  padding: 8px 10px;
   box-sizing: border-box;
-  background: var(--bg-dark);
-  color: white;
-  border: 1px solid #555;
-  border-radius: 6px;
-}
-
-.searchDropdown input:focus {
-  outline: none;
-  border-color: var(--primary);
 }
 
 .searchDropdownMenu {
@@ -27,10 +17,8 @@
   right: 0;
   max-height: 220px;
   overflow-y: auto;
-  border: 1px solid #555;
   border-radius: 8px;
-  background: #1b1d24;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  background: rgba(15, 19, 30, 0.96);
   padding: 4px;
 }
 
@@ -38,7 +26,7 @@
   width: 100%;
   border: none;
   background: transparent;
-  color: white;
+  font-size: 0.84rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -52,7 +40,7 @@
 .searchDropdownItem:hover,
 .searchDropdownItem:focus,
 .searchDropdownItem.active {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(168, 85, 247, 0.18);
 }
 
 .searchDropdownPrimary {
@@ -63,12 +51,12 @@
 
 .searchDropdownSecondary {
   font-size: 0.8rem;
-  color: #9aa0ad;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
 .searchDropdownEmpty {
   padding: 10px;
-  color: #9aa0ad;
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
