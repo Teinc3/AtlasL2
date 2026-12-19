@@ -1,2 +1,2 @@
 export * from './normalise';
-export * from './targets';
+export * from './paths';

@@ -9,7 +9,7 @@
     "shared"
   ],
   "scripts": {
-    "build": "npm run build:client && npm run build:server",
+    "build": "npm run typecheck && npm run build:client && npm run build:server",
     "build:client": "npm run build -w @atlasl2/client",
     "build:server": "npm run build -w @atlasl2/server",
     "bump": "tsx --tsconfig scripts/tsconfig.scripts.json scripts/bump_version.ts",
@@ -22,7 +22,8 @@
     "dev:server": "npm run dev -w @atlasl2/server",
     "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
     "lint": "eslint .",
-    "start": "npm run start -w @atlasl2/server"
+    "start": "npm run start -w @atlasl2/server",
+    "typecheck": "tsc -p shared/tsconfig.shared.json --noEmit && tsc -p client/tsconfig.app.json --noEmit && tsc -p client/tsconfig.node.json --noEmit && tsc -p server/tsconfig.server.json --noEmit && tsc -p scripts/tsconfig.scripts.json --noEmit"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
