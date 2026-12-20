@@ -35,7 +35,7 @@ export const ExploreRequestSchema = Type.Object({
 
 export const ExploreResponseSchema = Type.Object({
   selectedPopulation: Type.Number({ minimum: 0 }),
-  topLanguages: Type.Array(RegionalDistributionSchema, { maxItems: 5 }),
+  topLanguages: Type.Array(RegionalDistributionSchema),
 });
 
 export const ReachRequestSchema = Type.Object({

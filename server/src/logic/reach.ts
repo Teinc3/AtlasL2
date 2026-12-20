@@ -45,7 +45,7 @@ export function computeReach(
       topContributingRegions.push({
         countryID: target,
         score: reach,
-        estimatedSpeakers: toSigFig(estimatedSpeakers),
+        estimatedSpeakers,
       });
     }
 
@@ -58,6 +58,9 @@ export function computeReach(
   return {
     globalIndex: totalPopulation > 0 ? weightedTotal / totalPopulation : 0,
     breakdown,
-    topContributingRegions: topContributingRegions.slice(0, 5),
+    topContributingRegions: topContributingRegions.slice(0, 5).map((region) => ({
+      ...region,
+      estimatedSpeakers: toSigFig(region.estimatedSpeakers),
+    })),
   };
 }

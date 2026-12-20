@@ -32,8 +32,10 @@ export default function buildGapResponse(dataStore: AppData, body: GapRequest): 
       
       // If mutual intelligibility mode is not None, also add other related languages
       if (body.mode !== CommunicativeMode.None) {
-        const sources = Object.keys(dataStore.relationMap[baseLang] ?? {});
-        for (const src of sources) {
+        for (const src of Object.keys(dataStore.relationMap[baseLang] ?? {})) {
+          candidateLangs.add(src);
+        }
+        for (const src of Object.keys(dataStore.reverseRelationMap[baseLang] ?? {})) {
           candidateLangs.add(src);
         }
       }

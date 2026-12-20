@@ -33,27 +33,19 @@ export function buildCountryReach(
     }
     
     if (mode !== CommunicativeMode.None) {
-      // if not, check all related languages of that language
-      // And find the language in relationmap that we have selected that has the highest score
-      const relatedLanguages = dataStore.relationMap[languageCode] ?? {};
-      const relatedLangScores = Object.entries(relatedLanguages)
-        .filter(([relatedLang]) => languages.includes(relatedLang))
-        .map(([relatedLang, score]) => {
-          // Score is the UPSTREAM weight (So return if Broadcast)
-          // Lookup the DOWNSTREAM weight for the same language pair (if Active or Reception)
-          if (mode === CommunicativeMode.Broadcast) {
-            return score;
-          }
-          const downstreamScore = dataStore.relationMap[relatedLang]?.[languageCode] ?? 0;
-          if (mode === CommunicativeMode.Active) {
-            return Math.min(score, downstreamScore);
-          } else {
-            return downstreamScore;
-          }
-        });
-
-      if (relatedLangScores.length > 0) {
-        const maxLangRelation = Math.max(...relatedLangScores);
+      let maxLangRelation = 0;
+      for (const selectedLang of languages) {
+        const upstream = dataStore.relationMap[languageCode]?.[selectedLang] ?? 0;
+        const downstream = dataStore.relationMap[selectedLang]?.[languageCode] ?? 0;
+        const score =
+          mode === CommunicativeMode.Broadcast ? upstream
+          : mode === CommunicativeMode.Reception ? downstream
+          : Math.min(upstream, downstream);
+        if (score > maxLangRelation) {
+          maxLangRelation = score;
+        }
+      }
+      if (maxLangRelation > 0) {
         return normalizePrevalence(speakers, country.population, maxLangRelation);
       }
     }

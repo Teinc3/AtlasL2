@@ -8,4 +8,5 @@ export interface AppData {
   languageMetadata: LanguageMetadataMap;
   combinedData: CombinedData;
   relationMap: LanguageRelationMap;
+  reverseRelationMap: LanguageRelationMap;
 }

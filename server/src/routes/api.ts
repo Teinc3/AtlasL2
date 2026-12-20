@@ -1,5 +1,4 @@
 import fastifyPlugin from 'fastify-plugin';
-import { Type } from '@sinclair/typebox';
 
 import {
   ExploreRequestSchema, ExploreResponseSchema,
@@ -23,7 +22,10 @@ export default fastifyPlugin(async (app) => {
     },
   }, async (request) => {
     const { countries, languages } = request.body as ExploreRequest;
-    return buildExploreResponse(app.dataStore, { countries, languages });
+    return buildExploreResponse(app.dataStore, {
+      countries: [...new Set(countries)],
+      languages: languages ? [...new Set(languages)] : undefined,
+    });
   });
 
   app.post('/api/0/reach', {
@@ -34,7 +36,12 @@ export default fastifyPlugin(async (app) => {
       },
     },
   }, async (request) => {
-    return buildReachResponse(app.dataStore, request.body as ReachRequest);
+    const body = request.body as ReachRequest;
+    return buildReachResponse(app.dataStore, {
+      ...body,
+      languages: [...new Set(body.languages)],
+      targets: [...new Set(body.targets)],
+    });
   });
 
   app.post('/api/0/gap', {
@@ -45,6 +52,11 @@ export default fastifyPlugin(async (app) => {
       },
     },
   }, async (request) => {
-    return buildGapResponse(app.dataStore, request.body as GapRequest);
+    const body = request.body as GapRequest;
+    return buildGapResponse(app.dataStore, {
+      ...body,
+      currentLangs: [...new Set(body.currentLangs)],
+      targets: [...new Set(body.targets)],
+    });
   });
 });
