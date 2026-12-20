@@ -3,10 +3,12 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 
-function updateDeps(pkg: Record<string, any>, newVersion: string) {
+function updateDeps(pkg: Record<string, unknown>, newVersion: string) {
   for (const depType of ['dependencies', 'devDependencies', 'peerDependencies']) {
-    if (pkg[depType] && typeof pkg[depType] === 'object') {
-      for (const [depName, depVersion] of Object.entries(pkg[depType])) {
+    const deps = pkg[depType];
+    if (deps && typeof deps === 'object' && !Array.isArray(deps)) {
+      const depRecord = deps as Record<string, unknown>;
+      for (const [depName, depVersion] of Object.entries(depRecord)) {
         if (depName.startsWith('@atlasl2/') && typeof depVersion === 'string') {
           // Skip workspace protocol
           if (depVersion === 'workspace:*') {
@@ -17,7 +19,7 @@ function updateDeps(pkg: Record<string, any>, newVersion: string) {
           const match = depVersion.match(/^([~^>=]*)?(.+)$/);
           if (match) {
             const prefix = match[1] || '';
-            pkg[depType][depName] = prefix + newVersion;
+            depRecord[depName] = prefix + newVersion;
           }
         }
       }
@@ -65,9 +67,9 @@ for (const pkgPath of packagePaths) {
     }
 
     const content = fs.readFileSync(pkgPath, 'utf-8');
-    const pkg = JSON.parse(content);
+    const pkg = JSON.parse(content) as Record<string, unknown>;
     
-    if (!oldVersion && pkg.version) {
+    if (!oldVersion && typeof pkg.version === 'string') {
       oldVersion = pkg.version;
     }
     pkg.version = newVersion;

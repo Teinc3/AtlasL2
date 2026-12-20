@@ -13,7 +13,7 @@ COPY tsconfig.json .
 COPY client/tsconfig.app.json client/tsconfig.node.json client/vite.config.ts client/
 COPY server/tsconfig.server.json server/
 COPY shared/tsconfig.shared.json shared/
-COPY scripts/build-server.mjs scripts/tsconfig.scripts.json ./scripts/
+COPY scripts ./scripts
 
 COPY client/src client/src
 COPY client/index.html client/index.html

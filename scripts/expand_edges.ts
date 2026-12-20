@@ -125,7 +125,9 @@ async function main() {
 		await access(relationMapOut);
 		console.error(`Error: Output file already exists at '${path.relative(repoRoot, relationMapOut)}'.`);
 		process.exit(1);
-	} catch {}
+	} catch {
+		;
+	}
 
 	const config = JSON.parse(await readFile(edgesPath, 'utf8')) as LanguageRelationConfig;
 	const relationMap: LanguageRelationMap = {};

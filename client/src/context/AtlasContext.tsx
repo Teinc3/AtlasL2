@@ -116,6 +116,7 @@ export function AtlasProvider({ children }: { children: ReactNode }) {
 	);
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export default function useAtlasContext() {
 	const context = useContext(AtlasContext);
 	if (context === undefined) {
