@@ -21,6 +21,7 @@
     "dev:client": "npm run dev -w @atlasl2/client",
     "dev:server": "npm run dev -w @atlasl2/server",
     "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "export-tiles": "tsx --tsconfig scripts/tsconfig.scripts.json scripts/tiles/index.ts",
     "lint": "eslint .",
     "start": "npm run start -w @atlasl2/server",
     "typecheck": "tsc -p shared/tsconfig.shared.json --noEmit && tsc -p client/tsconfig.app.json --noEmit && tsc -p client/tsconfig.node.json --noEmit && tsc -p server/tsconfig.server.json --noEmit && tsc -p scripts/tsconfig.scripts.json --noEmit"
