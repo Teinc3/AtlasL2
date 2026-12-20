@@ -3,15 +3,10 @@ import { access, mkdir, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import fastifyPlugin from 'fastify-plugin';
 
-
-const repoRoot = path.resolve(process.cwd(), '..');
-
-const logsDir = path.join(repoRoot, 'logs');
-const requestsLogPath = path.join(logsDir, 'requests.log');
-const requestsOldLogPath = path.join(logsDir, 'requests_old.log');
+import { resolveRepoRoot } from '../utils';
 
 
-async function rotateRequestsLog() {
+async function rotateRequestsLog(requestsLogPath: string, requestsOldLogPath: string) {
   try {
     await access(requestsLogPath);
   } catch {
@@ -23,8 +18,12 @@ async function rotateRequestsLog() {
 }
 
 export default fastifyPlugin(async (instance) => {
+  const logsDir = path.join(resolveRepoRoot(), 'logs');
+  const requestsLogPath = path.join(logsDir, 'requests.log');
+  const requestsOldLogPath = path.join(logsDir, 'requests_old.log');
+
   await mkdir(logsDir, { recursive: true });
-  await rotateRequestsLog();
+  await rotateRequestsLog(requestsLogPath, requestsOldLogPath);
   const requestsLogStream = createWriteStream(requestsLogPath, { flags: 'a' });
 
   instance.addHook('onResponse', async (request, reply) => {
