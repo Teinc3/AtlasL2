@@ -15,88 +15,7 @@
       "id": "background",
       "type": "background",
       "layout": { "visibility": "visible" },
-      "paint": { "background-color": "#17202B", "background-opacity": 1 }
-    },
-    {
-      "id": "water",
-      "type": "fill",
-      "source": "carto",
-      "source-layer": "water",
-      "minzoom": 0,
-      "maxzoom": 24,
-      "filter": ["all", ["==", "$type", "Polygon"]],
-      "layout": { "visibility": "visible" },
-      "paint": {
-        "fill-color": "#0B1118",
-        "fill-antialias": true,
-        "fill-translate-anchor": "map",
-        "fill-opacity": 1
-      }
-    },
-    {
-      "id": "water_shadow",
-      "type": "fill",
-      "source": "carto",
-      "source-layer": "water",
-      "minzoom": 0,
-      "filter": ["all", ["==", "$type", "Polygon"]],
-      "layout": { "visibility": "visible" },
-      "paint": {
-        "fill-color": "transparent",
-        "fill-antialias": true,
-        "fill-translate-anchor": "map",
-        "fill-opacity": 1,
-        "fill-translate": {
-          "stops": [
-            [0, [0, 2]],
-            [6, [0, 1]],
-            [14, [0, 1]],
-            [17, [0, 2]]
-          ]
-        }
-      }
-    },
-    {
-      "id": "boundary_country_outline",
-      "type": "line",
-      "source": "carto",
-      "source-layer": "boundary",
-      "minzoom": 6,
-      "maxzoom": 24,
-      "filter": ["all", ["==", "admin_level", 2], ["==", "maritime", 0]],
-      "layout": { "line-cap": "round", "line-join": "round" },
-      "paint": {
-        "line-color": "#0B1118",
-        "line-opacity": 0.5,
-        "line-width": 8,
-        "line-offset": 0
-      }
-    },
-    {
-      "id": "boundary_country_inner",
-      "type": "line",
-      "source": "carto",
-      "source-layer": "boundary",
-      "minzoom": 0,
-      "filter": ["all", ["==", "admin_level", 2], ["==", "maritime", 0]],
-      "layout": { "line-cap": "round", "line-join": "round" },
-      "paint": {
-        "line-color": {
-          "stops": [
-            [4, "#2B3849"],
-            [5, "#334155"],
-            [6, "#3B4C63"]
-          ]
-        },
-        "line-opacity": 1,
-        "line-width": {
-          "stops": [
-            [3, 1],
-            [6, 1.5]
-          ]
-        },
-        "line-offset": 0
-      }
+      "paint": { "background-color": "#0B1118", "background-opacity": 1 }
     },
     {
       "id": "boundary_county",
@@ -129,6 +48,21 @@
       }
     },
 
+    {
+      "id": "water_inland",
+      "type": "fill",
+      "source": "carto",
+      "source-layer": "water",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "filter": ["all", ["==", "$type", "Polygon"], ["in", "class", "lake", "river", "pond", "reservoir", "canal"]],
+      "layout": { "visibility": "visible" },
+      "paint": {
+        "fill-color": "#0B1118",
+        "fill-antialias": true,
+        "fill-opacity": 0.9
+      }
+    },
     {
       "id": "place_continent",
       "type": "symbol",
@@ -232,6 +166,69 @@
         "text-color": "#94A3B8",
         "text-halo-color": "#0B1118",
         "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "place_city_major",
+      "type": "symbol",
+      "source": "carto",
+      "source-layer": "place",
+      "minzoom": 5,
+      "maxzoom": 24,
+      "filter": ["all", ["==", "class", "city"], ["any", ["==", "capital", 2], ["<=", "rank", 4]]],
+      "layout": {
+        "text-field": "{name_en}",
+        "text-font": [
+          "Montserrat Medium",
+          "Open Sans Bold",
+          "Noto Sans Regular",
+          "HanWangHeiLight Regular",
+          "NanumBarunGothic Regular"
+        ],
+        "text-size": {
+          "stops": [
+            [5, 10],
+            [7, 11],
+            [9, 12]
+          ]
+        },
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "#94A3B8",
+        "text-halo-color": "#0B1118",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "place_city_minor",
+      "type": "symbol",
+      "source": "carto",
+      "source-layer": "place",
+      "minzoom": 7,
+      "maxzoom": 24,
+      "filter": ["all", ["==", "class", "city"], ["!=", "capital", 2], [">", "rank", 4]],
+      "layout": {
+        "text-field": "{name_en}",
+        "text-font": [
+          "Montserrat Medium",
+          "Open Sans Bold",
+          "Noto Sans Regular",
+          "HanWangHeiLight Regular",
+          "NanumBarunGothic Regular"
+        ],
+        "text-size": {
+          "stops": [
+            [7, 9.5],
+            [9, 11]
+          ]
+        },
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "#7A899C",
+        "text-halo-color": "#0B1118",
+        "text-halo-width": 1.25
       }
     }
   ],

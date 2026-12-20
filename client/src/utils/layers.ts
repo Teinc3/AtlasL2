@@ -3,6 +3,7 @@ import type { LayerProps } from 'react-map-gl/maplibre';
 import type { ReachResponse } from '@atlasl2/shared';
 
 export const COUNTRIES_SOURCE_ID = 'countries';
+export const COUNTRIES_SOURCE_LAYER = 'countries';
 export const COUNTRIES_FILL_LAYER_ID = 'countries-fill';
 
 const IS_HIGHLIGHTED: ExpressionSpecification = [
@@ -14,6 +15,7 @@ const IS_HIGHLIGHTED: ExpressionSpecification = [
 export const COUNTRIES_FILL_LAYER: LayerProps = {
   id: COUNTRIES_FILL_LAYER_ID,
   type: 'fill',
+  'source-layer': COUNTRIES_SOURCE_LAYER,
   paint: {
     'fill-color': [
       'case',
@@ -30,7 +32,7 @@ export const COUNTRIES_FILL_LAYER: LayerProps = {
       ],
       ['boolean', ['feature-state', 'selectedFill'], false],
       'rgba(168, 85, 247, 0.59)',
-      'rgba(0, 0, 0, 0)',
+      '#17202B',
     ],
   },
 };
@@ -38,6 +40,7 @@ export const COUNTRIES_FILL_LAYER: LayerProps = {
 export const COUNTRIES_HOVER_LAYER: LayerProps = {
   id: 'countries-hover',
   type: 'fill',
+  'source-layer': COUNTRIES_SOURCE_LAYER,
   paint: {
     'fill-color': 'rgba(168, 85, 247, 0.20)',
     'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 1, 0],
@@ -47,14 +50,24 @@ export const COUNTRIES_HOVER_LAYER: LayerProps = {
 export const COUNTRIES_BORDER_LAYER: LayerProps = {
   id: 'countries-border',
   type: 'line',
+  'source-layer': COUNTRIES_SOURCE_LAYER,
   paint: {
     'line-color': [
       'case',
-      IS_HIGHLIGHTED, '#A855F7',
       ['boolean', ['feature-state', 'hasScore'], false], 'rgba(11, 17, 24, 0.45)',
-      'rgba(0, 0, 0, 0)',
+      '#2B3849',
     ],
-    'line-width': ['case', IS_HIGHLIGHTED, 1.5, 0.75],
+    'line-width': 0.75,
+  },
+};
+
+export const COUNTRIES_HIGHLIGHT_BORDER_LAYER: LayerProps = {
+  id: 'countries-highlight-border',
+  type: 'line',
+  'source-layer': COUNTRIES_SOURCE_LAYER,
+  paint: {
+    'line-color': ['case', IS_HIGHLIGHTED, '#A855F7', 'rgba(0, 0, 0, 0)'],
+    'line-width': 1.5,
   },
 };
 
@@ -76,7 +89,7 @@ export function syncCountryFeatureStates(
     const score = breakdown[id]?.score;
     const isSelected = selectedSet.has(id);
     map.setFeatureState(
-      { source: COUNTRIES_SOURCE_ID, id },
+      { source: COUNTRIES_SOURCE_ID, sourceLayer: COUNTRIES_SOURCE_LAYER, id },
       {
         hasScore: score !== undefined,
         score: score ?? 0,

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
 import { useAtlasContext } from '../context';
-import { COUNTRIES_SOURCE_ID } from '../utils';
+import { COUNTRIES_SOURCE_ID, COUNTRIES_SOURCE_LAYER } from '../utils';
 
 import type { MapLayerMouseEvent, MapRef } from 'react-map-gl/maplibre';
 import type { CountryFeatureProperties, HoverState } from '../types';
@@ -49,10 +49,10 @@ export default function useMapInteractions(mapRef: RefObject<MapRef | null>) {
 		const map = mapRef.current?.getMap();
 		if (map?.getSource(COUNTRIES_SOURCE_ID)) {
 			if (prevId) {
-				map.setFeatureState({ source: COUNTRIES_SOURCE_ID, id: prevId }, { hover: false });
+				map.setFeatureState({ source: COUNTRIES_SOURCE_ID, sourceLayer: COUNTRIES_SOURCE_LAYER, id: prevId }, { hover: false });
 			}
 			if (nextId) {
-				map.setFeatureState({ source: COUNTRIES_SOURCE_ID, id: nextId }, { hover: true });
+				map.setFeatureState({ source: COUNTRIES_SOURCE_ID, sourceLayer: COUNTRIES_SOURCE_LAYER, id: nextId }, { hover: true });
 			}
 			map.getCanvas().style.cursor = nextId ? 'pointer' : '';
 		}

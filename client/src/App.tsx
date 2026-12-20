@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import maplibregl from 'maplibre-gl';
+import { Protocol } from 'pmtiles';
 import { Layer, Map, Source } from "react-map-gl/maplibre";
 import type { MapRef, MapSourceDataEvent } from "react-map-gl/maplibre";
 
@@ -9,8 +11,10 @@ import {
   COUNTRIES_BORDER_LAYER,
   COUNTRIES_FILL_LAYER,
   COUNTRIES_FILL_LAYER_ID,
+  COUNTRIES_HIGHLIGHT_BORDER_LAYER,
   COUNTRIES_HOVER_LAYER,
   COUNTRIES_SOURCE_ID,
+  COUNTRIES_SOURCE_LAYER,
   formatRegionName,
   syncCountryFeatureStates,
 } from "./utils";
@@ -19,6 +23,9 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './App.css'
 
 import type { HoverState } from "./types";
+
+const pmtilesProtocol = new Protocol();
+maplibregl.addProtocol('pmtiles', pmtilesProtocol.tile);
 
 
 export default function App() {
@@ -89,13 +96,14 @@ export default function App() {
         >
           <Source
             id={COUNTRIES_SOURCE_ID}
-            type="geojson"
-            data={`${import.meta.env.BASE_URL}geo/world-50m.geo.json`}
-            promoteId="iso3"
+            type="vector"
+            url={`pmtiles://${window.location.origin}${import.meta.env.BASE_URL}static/geo/world.pmtiles`}
+            promoteId={{ [COUNTRIES_SOURCE_LAYER]: 'iso3' }}
           >
-            <Layer {...COUNTRIES_FILL_LAYER} beforeId="place_continent" />
-            <Layer {...COUNTRIES_HOVER_LAYER} beforeId="place_continent" />
+            <Layer {...COUNTRIES_FILL_LAYER} beforeId="water_inland" />
+            <Layer {...COUNTRIES_HOVER_LAYER} beforeId="water_inland" />
             <Layer {...COUNTRIES_BORDER_LAYER} beforeId="place_continent" />
+            <Layer {...COUNTRIES_HIGHLIGHT_BORDER_LAYER} beforeId="place_continent" />
           </Source>
         </Map>
       </div>
