@@ -27,4 +27,7 @@ dist-ssr
 .env
 
 # Data
-/data/
+/data/*
+!/data/sources/
+/data/sources/*
+!/data/sources/macrolanguage_policy.json

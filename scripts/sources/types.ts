@@ -129,3 +129,16 @@ export interface JpAggregation {
   count: number;
   unmapped: boolean;
 }
+
+export interface MacrolanguageRule {
+  country?: string;
+  script?: string;
+  target: string | null;
+}
+
+export interface MacrolanguageEntry {
+  default: string | null;
+  rules?: MacrolanguageRule[];
+}
+
+export type MacrolanguagePolicy = Record<string, MacrolanguageEntry>;

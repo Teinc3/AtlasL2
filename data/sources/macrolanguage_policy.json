@@ -1,0 +1,211 @@
+{
+  "aka": {
+    "default": "twi"
+  },
+  "ara": {
+    "default": "arb"
+  },
+  "aym": {
+    "default": "ayr"
+  },
+  "aze": {
+    "default": "azj",
+    "rules": [
+      { "country": "IRN", "target": "azb" },
+      { "country": "IRQ", "target": "azb" },
+      { "country": "TUR", "script": "Arab", "target": null },
+      { "country": "TUR", "target": "azb" },
+      { "script": "Arab", "target": "azb" }
+    ]
+  },
+  "bal": {
+    "default": null
+  },
+  "bik": {
+    "default": null
+  },
+  "bua": {
+    "default": "bxr"
+  },
+  "chm": {
+    "default": "mhr"
+  },
+  "cre": {
+    "default": null
+  },
+  "den": {
+    "default": null
+  },
+  "doi": {
+    "default": "dgo"
+  },
+  "est": {
+    "default": "ekk"
+  },
+  "fas": {
+    "default": "pes",
+    "rules": [
+      { "country": "AFG", "target": "prs" },
+      { "country": "PAK", "target": "prs" },
+      { "country": "TJK", "target": "prs" }
+    ]
+  },
+  "ful": {
+    "default": null
+  },
+  "gon": {
+    "default": "gno"
+  },
+  "grb": {
+    "default": null
+  },
+  "grn": {
+    "default": "gug",
+    "rules": [
+      { "country": "BOL", "target": "gui" }
+    ]
+  },
+  "iku": {
+    "default": "ike"
+  },
+  "ipk": {
+    "default": null
+  },
+  "kln": {
+    "default": null
+  },
+  "kok": {
+    "default": "gom"
+  },
+  "kom": {
+    "default": "kpv"
+  },
+  "kon": {
+    "default": null
+  },
+  "kpe": {
+    "default": "xpe",
+    "rules": [
+      { "country": "GIN", "target": "gkp" }
+    ]
+  },
+  "kur": {
+    "default": "kmr",
+    "rules": [
+      { "country": "IRQ", "target": "ckb" },
+      { "country": "IRN", "target": "ckb" }
+    ]
+  },
+  "lah": {
+    "default": null
+  },
+  "lav": {
+    "default": "lvs"
+  },
+  "luy": {
+    "default": null
+  },
+  "man": {
+    "default": null
+  },
+  "mlg": {
+    "default": "plt"
+  },
+  "mon": {
+    "default": "khk",
+    "rules": [
+      { "country": "CHN", "target": "mvf" },
+      { "script": "Mong", "target": "mvf" }
+    ]
+  },
+  "msa": {
+    "default": "zlm",
+    "rules": [
+      { "country": "CCK", "target": "coa" }
+    ]
+  },
+  "mwr": {
+    "default": "rwr"
+  },
+  "nep": {
+    "default": "npi"
+  },
+  "nor": {
+    "default": "nob"
+  },
+  "oji": {
+    "default": null
+  },
+  "ori": {
+    "default": "ory"
+  },
+  "orm": {
+    "default": null
+  },
+  "pus": {
+    "default": "pbt",
+    "rules": [
+      { "country": "PAK", "target": null },
+      { "country": "ARE", "target": "pbu" }
+    ]
+  },
+  "que": {
+    "default": null
+  },
+  "raj": {
+    "default": null
+  },
+  "sqi": {
+    "default": "aln",
+    "rules": [
+      { "country": "ALB", "target": "als" },
+      { "country": "GRC", "target": "als" }
+    ]
+  },
+  "srd": {
+    "default": null
+  },
+  "swa": {
+    "default": "swh",
+    "rules": [
+      { "country": "COD", "target": "swc" }
+    ]
+  },
+  "syr": {
+    "default": null
+  },
+  "tmh": {
+    "default": null
+  },
+  "uzb": {
+    "default": "uzn",
+    "rules": [
+      { "country": "AFG", "target": "uzs" },
+      { "script": "Arab", "target": "uzs" },
+      { "country": "TUR", "target": "uzs" }
+    ]
+  },
+  "yid": {
+    "default": "ydd"
+  },
+  "zha": {
+    "default": null
+  },
+  "zho": {
+    "default": "cmn",
+    "rules": [
+      { "country": "HKG", "script": "Hant", "target": "yue" },
+      { "country": "MAC", "script": "Hant", "target": "yue" },
+      { "country": "IDN", "script": "Hant", "target": null },
+      { "country": "THA", "script": "Hant", "target": null },
+      { "country": "VNM", "script": "Hant", "target": null },
+      { "country": "PHL", "script": "Hant", "target": null },
+      { "country": "SUR", "script": "Hant", "target": null },
+      { "country": "PAN", "script": "Hant", "target": null },
+      { "country": "GUF", "script": "Hant", "target": null }
+    ]
+  },
+  "zza": {
+    "default": "diq"
+  }
+}
