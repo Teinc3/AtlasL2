@@ -1,8 +1,5 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { Readable } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
-import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 import { PMTiles, type RangeResponse, type Source } from 'pmtiles';
 import {
   GDAL_IMAGE,
@@ -12,40 +9,6 @@ import {
 } from './config';
 import { cleanCode, forEachFeature } from './geojson';
 import type { CountryFeatureProps, PmtilesArchiveSummary } from './types';
-
-async function downloadAtomic(url: string, destPath: string, label: string): Promise<void> {
-  console.log(`Downloading ${url} ...`);
-  const response = await fetch(url);
-  if (!response.ok || !response.body) {
-    throw new Error(`Failed to download ${label}: HTTP ${response.status}`);
-  }
-
-  const partPath = `${destPath}.part`;
-  try {
-    await pipeline(
-      Readable.fromWeb(response.body as unknown as WebReadableStream),
-      fs.createWriteStream(partPath),
-    );
-    fs.renameSync(partPath, destPath);
-  } catch (err) {
-    fs.rmSync(partPath, { force: true });
-    throw err;
-  }
-}
-
-export async function ensureDownloaded(
-  url: string,
-  destPath: string,
-  label: string,
-  refresh: boolean,
-): Promise<void> {
-  fs.mkdirSync(PATHS.rawDir, { recursive: true });
-  if (!refresh && fs.existsSync(destPath) && fs.statSync(destPath).size > 0) {
-    console.log(`Using cached ${label}: ${destPath}`);
-    return;
-  }
-  await downloadAtomic(url, destPath, label);
-}
 
 export function runGdal(args: string[]): void {
   execFileSync(

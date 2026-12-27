@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ensureDownloaded } from '../fetch';
 import {
   CGAZ_URL,
   FRENCH_DOM_CODES,
@@ -11,7 +12,6 @@ import {
   TEMP_PATHS,
 } from './config';
 import {
-  ensureDownloaded,
   ensureRawGeoJsonl,
   extractPmtilesFeatureProps,
   readPmtilesSummary,
