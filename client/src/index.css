@@ -6,7 +6,7 @@ body {
   font-variant-numeric: tabular-nums;
   color: #F1F5F9;
 
-  --panel-border: 1px solid rgba(226, 232, 240, 0.22);
+  --panel-border: 2px solid rgba(34, 211, 238, 0.8);
   --morph-curve: cubic-bezier(0.4, 0, 0.2, 1);
   --panel-bg: rgba(15, 19, 30, 0.84);
   --primary: #A855F7;
