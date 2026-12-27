@@ -19,7 +19,7 @@ jobs:
 
       - name: Deploy via SSH
         run: |
-          ssh -o StrictHostKeyChecking=no ${{ secrets.OVH_USER }}@teinc3.net << EOF
+          ssh -o StrictHostKeyChecking=no ${{ secrets.OVH_USER }}@${{ vars.OVH_HOST }} << EOF
             cd AtlasL2
             git fetch --tags --force origin 
             git checkout ${{ github.ref_name }}
