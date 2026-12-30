@@ -7,7 +7,7 @@ import { buildObservations } from './speakers';
 import { buildLanguages, buildTerritories } from './spine';
 import type { LanguageRecord, ObservationFlag, ObservationRecord, TerritoryRecord } from './types';
 
-function writeJsonAtomic(filePath: string, data: unknown): void {
+export function writeJsonAtomic(filePath: string, data: unknown): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   const partPath = `${filePath}.part`;
   fs.writeFileSync(partPath, JSON.stringify(data, null, 2));
