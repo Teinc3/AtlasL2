@@ -142,3 +142,52 @@ export interface MacrolanguageEntry {
 }
 
 export type MacrolanguagePolicy = Record<string, MacrolanguageEntry>;
+
+export type ReconcileAction = 'keep_default' | 'use_cldr' | 'use_jp' | 'set' | 'drop';
+
+export type ConflictReason = 'jp_gt_cldr' | 'aes_endangered' | 'cldr_high_l2';
+
+export interface DecisionSource {
+  name: string;
+  year: number;
+  url: string;
+}
+
+export interface ReconcileDecision {
+  action: ReconcileAction;
+  l1?: number;
+  total?: number;
+  source?: DecisionSource;
+  note?: string;
+}
+
+export type ReconcileDecisions = Record<string, ReconcileDecision>;
+
+export interface ReconciledRecord {
+  iso3: string;
+  country_iso3: string;
+  l1: number;
+  l2: number;
+  total: number;
+  official_status: string | null;
+  sources: ('cldr' | 'joshua_project')[];
+  decision: ReconcileAction | null;
+}
+
+export interface PendingConflict {
+  key: string;
+  country_iso3: string;
+  iso3: string;
+  reasons: ConflictReason[];
+  cldrTotal: number | null;
+  jpTotal: number | null;
+  defaultL1: number;
+  defaultTotal: number;
+}
+
+export interface ReconcileResult {
+  records: ReconciledRecord[];
+  pending: PendingConflict[];
+  droppedAes6: number;
+  droppedByDecision: number;
+}

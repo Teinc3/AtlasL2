@@ -11,6 +11,7 @@ const cldrDir = path.join(rawDir, 'cldr');
 const jpDir = path.join(rawDir, 'joshua_project');
 const stagedDir = path.join(dataDir, 'sources', 'staged');
 const resolvedDir = path.join(dataDir, 'sources', 'resolved');
+const reconciledDir = path.join(dataDir, 'sources', 'reconciled');
 
 export const GLOTTOLOG_VERSION = 'v5.4';
 export const ALPHA2_TO_ALPHA3_OVERRIDES: Readonly<Record<string, string>> = { XK: 'XKX' };
@@ -39,6 +40,9 @@ export const PATHS = {
   resolvedLanguagesOut: path.join(resolvedDir, 'languages.json'),
   resolvedTerritoriesOut: path.join(resolvedDir, 'territories.json'),
   resolvedObservationsOut: path.join(resolvedDir, 'observations.json'),
+  reconcileDecisions: path.join(dataDir, 'sources', 'reconcile_decisions.json'),
+  reconciledDir,
+  reconciledObservationsOut: path.join(reconciledDir, 'observations.json'),
 } as const;
 
 const SIL_BASE = 'https://iso639-3.sil.org/sites/iso639-3/files/downloads';

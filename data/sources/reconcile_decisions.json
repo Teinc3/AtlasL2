@@ -1,0 +1,1305 @@
+{
+  "ALB:aln": {
+    "action": "drop",
+    "source": {
+      "name": "INSTAT — 2023 Albania Population Census (via Wikipedia: Languages of Albania)",
+      "year": 2023,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Albania"
+    },
+    "note": "Stage 2 carry-over: JP misfiled all of Albania (2.61M) under Gheg (aln); official Albanian covered by ALB:als (link ALN<->ALS in edges.json)"
+  },
+  "ALB:als": {
+    "action": "set",
+    "l1": 2164850,
+    "total": 2164850,
+    "source": {
+      "name": "INSTAT — 2023 Albania Population Census (via Wikipedia: Languages of Albania)",
+      "year": 2023,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Albania"
+    },
+    "note": "2023 Albania Census 91.07% Albanian spoken at home scaled to WB pop; fixes JP misfiling Albania under aln"
+  },
+  "ARE:eng": {
+    "action": "set",
+    "l1": 0,
+    "total": 5493200,
+    "source": {
+      "name": "Wikipedia — Languages of the United Arab Emirates",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_the_United_Arab_Emirates"
+    },
+    "note": "CLDR 50% English expat/business lingua franca; l1=0 since JP has no L1 row"
+  },
+  "ARG:gug": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Languages of Argentina",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Argentina"
+    },
+    "note": "JP 610k aligns with ~1M Guarani speakers/knowers in Corrientes and Paraguayan diaspora vs tiny CLDR 21k"
+  },
+  "ARM:rus": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Languages of Armenia",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Armenia"
+    },
+    "note": "CLDR 65% aligns with ~65-70% Russian proficiency in Armenia"
+  },
+  "AUT:deu": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Languages of Austria",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Austria"
+    },
+    "note": "Official Standard German (97%); AUT:bar holds Austro-Bavarian L1 in JP"
+  },
+  "AUT:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 540 (Europeans and their Languages)",
+      "year": 2024,
+      "url": "https://europa.eu/eurobarometer/surveys/detail/2979"
+    },
+    "note": "Eurobarometer Austria ~73% English"
+  },
+  "BDI:fra": {
+    "action": "set",
+    "l1": 0,
+    "total": 1264301,
+    "source": {
+      "name": "OIF / National Censuses (via Wikipedia: Geographical distribution of French speakers)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/Geographical_distribution_of_French_speakers"
+    },
+    "note": "OIF measures Burundi at 9% French speakers scaled to WB pop; CLDR 59% copied general literacy"
+  },
+  "BEL:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 540 (Europeans and their Languages)",
+      "year": 2024,
+      "url": "https://europa.eu/eurobarometer/surveys/detail/2979"
+    },
+    "note": "Eurobarometer Belgium ~59% English"
+  },
+  "BEL:nld": {
+    "action": "set",
+    "l1": 6522236,
+    "total": 6522236,
+    "source": {
+      "name": "Wikipedia — Languages of Belgium",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Belgium"
+    },
+    "note": "CLDR 55% Belgian Dutch; l1 set to total since JP misfiled 5.49M Flemings under vls (West Flemish)"
+  },
+  "BEL:vls": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: West Flemish)",
+      "year": 1998,
+      "url": "https://en.wikipedia.org/wiki/West_Flemish"
+    },
+    "note": "CLDR 10% (1.19M) matches ~1.05-1.4M West Flemish speakers; JP 5.49M misfiled all Belgian Dutch speakers under vls"
+  },
+  "BEL:wln": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Wikipedia — Walloon language",
+      "year": 2007,
+      "url": "https://en.wikipedia.org/wiki/Walloon_language"
+    },
+    "note": "CLDR 5.8% (688k) matches ~600k Walloon speakers; JP 3.59M misfiled all Belgian French speakers under wln"
+  },
+  "BIH:srp": {
+    "action": "keep_default",
+    "source": {
+      "name": "2013 Bosnia Census (via Wikipedia: Languages of Bosnia and Herzegovina)",
+      "year": 2013,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Bosnia_and_Herzegovina"
+    },
+    "note": "JP 30.6% (968k) matches 2013 Census 30.76% Serbian speakers vs broken CLDR 10%"
+  },
+  "BLR:bel": {
+    "action": "set",
+    "l1": 2374790,
+    "total": 4942936,
+    "source": {
+      "name": "Belstat — 2019 Belarus Population Census (via Wikipedia: Languages of Belarus)",
+      "year": 2019,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Belarus"
+    },
+    "note": "2019 Census: 2,447.8k/9,413.4k (26.0%) spoken at home (l1), 5,094.9k/9,413.4k (54.1%) mother tongue (total), scaled to WB pop"
+  },
+  "BRA:hrx": {
+    "action": "set",
+    "l1": 3000000,
+    "total": 3000000,
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Hunsrik)",
+      "year": 2019,
+      "url": "https://en.wikipedia.org/wiki/Hunsrik"
+    },
+    "note": "Ethnologue est. 3,000,000 Hunsrik speakers (between CLDR 1.25M and JP 5.02M German-Brazilian ethnic proxy)"
+  },
+  "BWA:eng": {
+    "action": "set",
+    "l1": 70592,
+    "total": 968622,
+    "source": {
+      "name": "David Crystal (2003) & Botswana Census (via Wikipedia: List of countries by English-speaking population)",
+      "year": 2003,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "Botswana census 2.8% English home language (l1) and Crystal 38.42% total English speakers scaled to WB pop; CLDR 81% copied general literacy"
+  },
+  "CHE:deu": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Languages of Switzerland",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Switzerland"
+    },
+    "note": "Swiss German diglossia: CLDR 76% Standard German alongside CHE:gsw (4.66M L1 in JP)"
+  },
+  "CHL:arn": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Wikipedia — Mapuche language",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Mapuche_language"
+    },
+    "note": "CLDR 296k closer to ~260k-410k active Mapudungun speakers; JP 1.68M counts ethnic Mapuche population"
+  },
+  "CHN:bje": {
+    "action": "set",
+    "l1": 43000,
+    "total": 43000,
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Biao Min language)",
+      "year": 1995,
+      "url": "https://en.wikipedia.org/wiki/Biao_Min_language"
+    },
+    "note": "43,000 Biao-Jiao Mien speakers (1995) vs JP 97k ethnic count (aes=5)"
+  },
+  "CHN:khb": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Tai Lue language)",
+      "year": 2013,
+      "url": "https://en.wikipedia.org/wiki/Tai_Lue_language"
+    },
+    "note": "CLDR 268k matches ~280k Tai Lue in Yunnan (out of 550k across 5 countries); JP 946k over-aggregates Dai groups"
+  },
+  "CHN:mnc": {
+    "action": "set",
+    "l1": 20,
+    "total": 20,
+    "source": {
+      "name": "Wikipedia — Manchu language",
+      "year": 2007,
+      "url": "https://en.wikipedia.org/wiki/Manchu_language"
+    },
+    "note": "Manchu (aes=5) has ~20 elderly native speakers remaining; JP 148k was severe ethnic-proxy inflation"
+  },
+  "CHN:mww": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Wikipedia — Hmong language",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Hmong_language"
+    },
+    "note": "CLDR 240k avoids JP 846k over-aggregation of ethnic Miao subgroups in China"
+  },
+  "CHN:nsd": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Nisu language",
+      "year": 2009,
+      "url": "https://en.wikipedia.org/wiki/Nisu_language"
+    },
+    "note": "JP 287k matches ~300k native Nisu speakers"
+  },
+  "CHN:shx": {
+    "action": "set",
+    "l1": 1200,
+    "total": 1200,
+    "source": {
+      "name": "Wikipedia — She language",
+      "year": 1999,
+      "url": "https://en.wikipedia.org/wiki/She_language"
+    },
+    "note": "99% of 745k ethnic She speak Hakka Chinese; only ~1,200 individuals in Guangdong speak She (shx, aes=4)"
+  },
+  "CHN:tdd": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Tai Nua language)",
+      "year": 2007,
+      "url": "https://en.wikipedia.org/wiki/Tai_N%C3%BCa_language"
+    },
+    "note": "CLDR 268k avoids overcounting within 720k total Tai Nua across China, Myanmar, Thailand, and Laos"
+  },
+  "CIV:bci": {
+    "action": "set",
+    "l1": 5300000,
+    "total": 5300000,
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Baoule language)",
+      "year": 2021,
+      "url": "https://en.wikipedia.org/wiki/Baoul%C3%A9_language"
+    },
+    "note": "Ethnologue 5.3M Baoule speakers (between CLDR 3.51M and JP 8.76M)"
+  },
+  "CMR:bax": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Bamum language)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/Bamum_language"
+    },
+    "note": "JP 720k closer to 600k Bamum speakers (2022) than outdated CLDR 349k"
+  },
+  "CMR:bbj": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Ghomala language)",
+      "year": 2005,
+      "url": "https://en.wikipedia.org/wiki/Ghomala%27_language"
+    },
+    "note": "CLDR 408k aligns with 350k Ghomala speakers (2005); JP 1.29M over-aggregates Bamileke groups"
+  },
+  "CMR:ewo": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Ewondo language)",
+      "year": 1982,
+      "url": "https://en.wikipedia.org/wiki/Ewondo_language"
+    },
+    "note": "CLDR 903k aligns with Ewondo native speaker trajectory (580k in 1982); JP 2.42M over-aggregates Beti-Pahuin peoples"
+  },
+  "CMR:hau": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Wikipedia — Languages of Cameroon",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Cameroon"
+    },
+    "note": "CLDR 41k closer to ~25k native Hausa speakers in Cameroon; JP 453k overstates L1"
+  },
+  "CMR:maf": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Mafa language)",
+      "year": 2005,
+      "url": "https://en.wikipedia.org/wiki/Mafa_language"
+    },
+    "note": "CLDR 216k matches 210k Mafa speakers (2005); JP 1.10M is inflated"
+  },
+  "COD:fra": {
+    "action": "keep_default",
+    "source": {
+      "name": "OIF / National Censuses (via Wikipedia: Geographical distribution of French speakers)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/Geographical_distribution_of_French_speakers"
+    },
+    "note": "OIF ~51-57% French speakers in DRC"
+  },
+  "COD:kin": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Banyamulenge",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Banyamulenge"
+    },
+    "note": "JP 1.14M aligns with Banyarwanda/Banyamulenge Kinyarwanda speakers in eastern DRC vs undercounted CLDR 415k"
+  },
+  "COD:lol": {
+    "action": "set",
+    "l1": 3900000,
+    "total": 3900000,
+    "source": {
+      "name": "Joshua Project — Mongo-Nkundu (Mongo people group 3.91M, separate from Ekonda)",
+      "year": 2024,
+      "url": "https://joshuaproject.net/languages/lol"
+    },
+    "note": "Mongo proper ~3.9M (excludes separate Ekonda 3.77M subgroup; CLDR 667k used outdated narrow Nkundu count)"
+  },
+  "COD:nyc": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Nyanga-li language)",
+      "year": 2002,
+      "url": "https://en.wikipedia.org/wiki/Nyanga-li_language"
+    },
+    "note": "JP 115k aligns with population growth from 69k Nyanga-li speakers (2002)"
+  },
+  "COD:swc": {
+    "action": "set",
+    "l1": 4000,
+    "total": 43710506,
+    "source": {
+      "name": "Target Sarl — Etude sur les langues parlees en RDC",
+      "year": 2021,
+      "url": "https://target-sarl.cd/fr/?readstu&enc=utf-8&t=159"
+    },
+    "note": "Target Sarl 2021 DRC survey: 40% Swahili speakers scaled to WB pop; l1 from JP"
+  },
+  "COG:fra": {
+    "action": "keep_default",
+    "source": {
+      "name": "OIF / DHS (via Wikipedia: Languages of the Republic of the Congo)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_the_Republic_of_the_Congo"
+    },
+    "note": "CLDR 61% matches OIF/DHS 60.7-61.4% French speakers in Republic of the Congo"
+  },
+  "COL:guc": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Wayuu language)",
+      "year": 2012,
+      "url": "https://en.wikipedia.org/wiki/Wayuu_language"
+    },
+    "note": "420k Wayuu speakers are split across Colombia and Venezuela; CLDR 143k avoids JP 403k cross-border double-counting"
+  },
+  "CYP:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 386 (via Wikipedia: List of countries by English-speaking population)",
+      "year": 2012,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "Eurobarometer Cyprus 72.56% English matches CLDR 73%"
+  },
+  "DEU:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 540 (Europeans and their Languages)",
+      "year": 2024,
+      "url": "https://europa.eu/eurobarometer/surveys/detail/2979"
+    },
+    "note": "Eurobarometer Germany ~56-64% English"
+  },
+  "DEU:pol": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Poles in Germany",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Poles_in_Germany"
+    },
+    "note": "JP 1.99M aligns with ~2M Polish-background residents in Germany vs undercounted CLDR 242k"
+  },
+  "DJI:fra": {
+    "action": "keep_default",
+    "source": {
+      "name": "OIF Survey (via Wikipedia: Geographical distribution of French speakers)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/Geographical_distribution_of_French_speakers"
+    },
+    "note": "OIF survey 50% French speakers in Djibouti matches CLDR 50%"
+  },
+  "DNK:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 386 (via Wikipedia: List of countries by English-speaking population)",
+      "year": 2012,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "Eurobarometer Denmark 86.05% English matches CLDR 86%"
+  },
+  "ERI:eng": {
+    "action": "drop",
+    "source": {
+      "name": "Wikipedia — Languages of Eritrea",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Eritrea"
+    },
+    "note": "CLDR 59% copied general literacy; Tigrinya/Tigre/Arabic dominate and no census/Crystal mass English count exists"
+  },
+  "ESH:mey": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Hassaniya Arabic",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Hassaniya_Arabic"
+    },
+    "note": "JP 576k (88.3%) reflects Sahrawi Hassaniyya Arabic majority vs broken CLDR 0k"
+  },
+  "ESP:arg": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Wikipedia — Aragonese language",
+      "year": 2017,
+      "url": "https://en.wikipedia.org/wiki/Aragonese_language"
+    },
+    "note": "CLDR 25k aligns with 10k-12k active / 30k-50k total Aragonese speakers; JP 1.33M counts entire Aragon region"
+  },
+  "ESP:eus": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Basque Sociolinguistic Survey (via Wikipedia: Basque language)",
+      "year": 2021,
+      "url": "https://en.wikipedia.org/wiki/Basque_language"
+    },
+    "note": "CLDR 977k aligns with 806k fluent (+434k passive) Basque speakers; JP 2.62M counts total ethnic Basque population"
+  },
+  "ESP:ext": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Extremaduran language)",
+      "year": 1994,
+      "url": "https://en.wikipedia.org/wiki/Extremaduran_language"
+    },
+    "note": "CLDR 239k aligns with ~200k Extremaduran speakers; JP 1.02M counts entire Extremadura region"
+  },
+  "EST:eng": {
+    "action": "set",
+    "l1": 3879,
+    "total": 686171,
+    "source": {
+      "name": "Statistics Estonia — 2021 Census (via Wikipedia: List of countries by English-speaking population)",
+      "year": 2021,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "CLDR 50% total aligns with 2021 Census 47.03%; l1=3,879 native English speakers from 2021 Census (JP had no L1 row)"
+  },
+  "FIN:eng": {
+    "action": "set",
+    "l1": 29448,
+    "total": 3933938,
+    "source": {
+      "name": "Statistics Finland & Eurobarometer (via Wikipedia: List of countries by English-speaking population)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "Eurobarometer 70.09% (CLDR 70% scaled to WB pop) total; Statistics Finland 29,448 native speakers (JP had no L1 row)"
+  },
+  "FRA:gsw": {
+    "action": "use_cldr",
+    "source": {
+      "name": "OLCA Survey (via Wikipedia: Alsatian dialect)",
+      "year": 2013,
+      "url": "https://en.wikipedia.org/wiki/Alsatian_dialect"
+    },
+    "note": "CLDR 624k aligns with OLCA Alsatian speaker estimates (~600k-900k declining); JP 1.70M counts entire Alsace population"
+  },
+  "GNB:por": {
+    "action": "set",
+    "l1": 6400,
+    "total": 598768,
+    "source": {
+      "name": "INE Guinea-Bissau — 2009 Census (via Wikipedia: Languages of Guinea-Bissau)",
+      "year": 2009,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Guinea-Bissau"
+    },
+    "note": "2009 Census 27.2% Portuguese speakers scaled to WB pop (Crioulo is 90.4%); CLDR 100% was inflated; l1 from JP"
+  },
+  "GNQ:spa": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Languages of Equatorial Guinea",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Equatorial_Guinea"
+    },
+    "note": "CLDR 87% matches ~88% Spanish proficiency via official education system"
+  },
+  "GRC:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 386 (via Wikipedia: List of countries by English-speaking population)",
+      "year": 2012,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "Eurobarometer Greece 50.98% English matches CLDR 51%"
+  },
+  "HKG:cmn": {
+    "action": "set",
+    "l1": 173054,
+    "total": 4078062,
+    "source": {
+      "name": "Hong Kong Census and Statistics Department — 2021 Population Census (via Wikipedia: Languages of Hong Kong)",
+      "year": 2021,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Hong_Kong"
+    },
+    "note": "Stage 2 carry-over: 2021 HK Census 2.3% usual Mandarin (l1) and 54.2% able to speak Mandarin (total) scaled to WB pop vs CLDR 5%"
+  },
+  "HKG:eng": {
+    "action": "set",
+    "l1": 330782,
+    "total": 4217535,
+    "source": {
+      "name": "Hong Kong Census and Statistics Department — 2021 Population Census (via Wikipedia)",
+      "year": 2021,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "2021 Hong Kong Census (aged 5+): 330,782 usual language (L1) and 4,217,535 (58.75%) able to speak English"
+  },
+  "IDN:ind": {
+    "action": "set",
+    "l1": 13916290,
+    "total": 274983293,
+    "source": {
+      "name": "BPS — Long Form Sensus Penduduk 2020 (via Wikipedia: Indonesian language)",
+      "year": 2023,
+      "url": "https://en.wikipedia.org/wiki/Indonesian_language"
+    },
+    "note": "BPS SP2020 Long Form Census >97% (97.24%) Indonesian capability scaled to WB pop; l1 from JP"
+  },
+  "IDN:mdr": {
+    "action": "keep_default",
+    "source": {
+      "name": "BPS — 2010 Indonesia Census (via Wikipedia: Mandar language)",
+      "year": 2010,
+      "url": "https://en.wikipedia.org/wiki/Mandar_language"
+    },
+    "note": "JP 564k aligns with 2010 Census 500k Mandar native speakers vs low CLDR 261k"
+  },
+  "IDN:mfb": {
+    "action": "keep_default",
+    "source": {
+      "name": "BPS — 2000 Indonesia Census (via Wikipedia: Bangka Malay)",
+      "year": 2000,
+      "url": "https://en.wikipedia.org/wiki/Bangka_Malay"
+    },
+    "note": "JP 400k aligns with 2000 Census 340k Bangka Malay native speakers"
+  },
+  "IDN:tdn": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Tondano language)",
+      "year": 1981,
+      "url": "https://en.wikipedia.org/wiki/Tondano_language"
+    },
+    "note": "JP 126k aligns with 92k Tondano speakers (1981)"
+  },
+  "IND:gom": {
+    "action": "use_jp",
+    "source": {
+      "name": "Census of India 2011 (via Wikipedia: Konkani language)",
+      "year": 2011,
+      "url": "https://en.wikipedia.org/wiki/Konkani_language"
+    },
+    "note": "Stage 2 carry-over: JP gom (1.52M) + knn (782k) = 2.30M matches 2011 Census total Konkani 2,256,502 vs inflated CLDR sum 9.72M"
+  },
+  "IND:knn": {
+    "action": "use_jp",
+    "source": {
+      "name": "Census of India 2011 (via Wikipedia: Konkani language)",
+      "year": 2011,
+      "url": "https://en.wikipedia.org/wiki/Konkani_language"
+    },
+    "note": "Stage 2 carry-over: JP gom (1.52M) + knn (782k) = 2.30M matches 2011 Census total Konkani 2,256,502 vs inflated CLDR sum 9.72M"
+  },
+  "IND:kxv": {
+    "action": "set",
+    "l1": 155548,
+    "total": 155548,
+    "source": {
+      "name": "Census of India 2011 (via Wikipedia: Kuvi language)",
+      "year": 2011,
+      "url": "https://en.wikipedia.org/wiki/Kuvi_language"
+    },
+    "note": "2011 Census of India 155,548 Kuvi native speakers (between CLDR 42k and JP 490k ethnic Khond)"
+  },
+  "IND:tcz": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Thadou language)",
+      "year": 2017,
+      "url": "https://en.wikipedia.org/wiki/Thadou_language"
+    },
+    "note": "JP 405k aligns with ~350k Thadou speakers (2011-2017)"
+  },
+  "IND:unr": {
+    "action": "set",
+    "l1": 1634150,
+    "total": 1634150,
+    "source": {
+      "name": "Census of India 2011 — Table C-16 (via Wikipedia: Mundari language)",
+      "year": 2011,
+      "url": "https://en.wikipedia.org/wiki/Mundari_language"
+    },
+    "note": "2011 Census of India: 1,128,228 Mundari + 505,922 Munda mother tongue = 1,634,150 (avoids JP 3.88M ethnic Munda tribe inflation)"
+  },
+  "IND:urd": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Census of India 2011 — Language Statement 1 (via Wikipedia)",
+      "year": 2011,
+      "url": "https://en.wikipedia.org/wiki/List_of_languages_by_number_of_native_speakers_in_India"
+    },
+    "note": "CLDR 5.0% (~72.5M) closer to 2011 India Census (50.77M / 4.19%); avoids JP 150M ethnic-Muslim inflation"
+  },
+  "IRN:avd": {
+    "action": "drop",
+    "source": {
+      "name": "Wikipedia — Alviri-Vidari dialect",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Alviri%E2%80%93Vidari_dialect"
+    },
+    "note": "Alviri-Vidari (aes=4) is a tiny Tatic dialect of two villages (Alvir and Vidar); JP 180k is severe inflation with no census speaker count"
+  },
+  "IRN:rmt": {
+    "action": "drop",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Domari language)",
+      "year": 2015,
+      "url": "https://en.wikipedia.org/wiki/Domari_language"
+    },
+    "note": "CLDR 1.74M Domari in Iran alone is impossible when worldwide Domari speakers across 15+ countries total ~280k"
+  },
+  "IRQ:azb": {
+    "action": "keep_default",
+    "source": {
+      "name": "Iraqi Ministry of Planning 2013 (via Wikipedia: Iraqi Turkmens)",
+      "year": 2013,
+      "url": "https://en.wikipedia.org/wiki/Iraqi_Turkmens"
+    },
+    "note": "JP 2.85M aligns with 2013 Iraqi Ministry of Planning estimate of ~3M Iraqi Turkmens vs outdated CLDR 829k"
+  },
+  "ISR:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — List of countries by English-speaking population",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "Israel ~85% English speakers"
+  },
+  "ITA:nap": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Neapolitan language)",
+      "year": 2002,
+      "url": "https://en.wikipedia.org/wiki/Neapolitan_language"
+    },
+    "note": "JP 5.58M matches Ethnologue 5.7M Neapolitan speakers vs undercounted CLDR 572k"
+  },
+  "ITA:scn": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Sicilian language)",
+      "year": 2002,
+      "url": "https://en.wikipedia.org/wiki/Sicilian_language"
+    },
+    "note": "JP 4.58M matches Ethnologue 4.7M Sicilian speakers vs undercounted CLDR 483k"
+  },
+  "ITA:vec": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Venetian language)",
+      "year": 2002,
+      "url": "https://en.wikipedia.org/wiki/Venetian_language"
+    },
+    "note": "JP 3.74M matches Ethnologue 3.9M Venetian speakers vs undercounted CLDR 766k"
+  },
+  "JAM:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "David Crystal (2003) — List of countries by English-speaking population (Wikipedia)",
+      "year": 2003,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "CLDR 98% matches Crystal (2003) 97.64% English/creole speakers in Jamaica"
+  },
+  "JPN:ryu": {
+    "action": "set",
+    "l1": 95000,
+    "total": 285000,
+    "source": {
+      "name": "Read (2011) / Endangered Languages Project (via Wikipedia: Ryukyuan languages)",
+      "year": 2011,
+      "url": "https://en.wikipedia.org/wiki/Ryukyuan_languages"
+    },
+    "note": "ELP / Read (2011) estimates 95,000 native L1 and 285,000 total incl. L2/semi-speakers; CLDR 955k and JP 1.15M inflated with total Okinawa Island pop"
+  },
+  "KEN:som": {
+    "action": "keep_default",
+    "source": {
+      "name": "KNBS — 2019 Kenya Census (via Wikipedia: Somalis in Kenya)",
+      "year": 2019,
+      "url": "https://en.wikipedia.org/wiki/Somalis_in_Kenya"
+    },
+    "note": "JP 3.35M aligns with 2019 KNBS Census 2.78M Kenyan Somalis plus Somali refugees vs outdated CLDR 734k"
+  },
+  "KEN:swh": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Languages of Kenya",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Kenya"
+    },
+    "note": "Kenya national lingua franca (~66% Swahili)"
+  },
+  "LAO:mww": {
+    "action": "keep_default",
+    "source": {
+      "name": "Lao Statistics Bureau — 2015 Census (via Wikipedia: Hmong people)",
+      "year": 2015,
+      "url": "https://en.wikipedia.org/wiki/Hmong_people"
+    },
+    "note": "JP 433k aligns with 2015 Laos Census 595,028 total Hmong vs low CLDR 179k"
+  },
+  "LBR:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "David Crystal (2003) — List of countries by English-speaking population (Wikipedia)",
+      "year": 2003,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "CLDR 83% aligns with Crystal (2003) 82.67% English+creole speakers in Liberia"
+  },
+  "LBR:lir": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Liberian English",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Liberian_English"
+    },
+    "note": "CLDR 74% Liberian English creole continuum lingua franca"
+  },
+  "LBY:jbn": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Nafusi language",
+      "year": 2020,
+      "url": "https://en.wikipedia.org/wiki/Nafusi_language"
+    },
+    "note": "JP 265k matches ~300k Nafusi Berber native speakers (2020)"
+  },
+  "MAC:cmn": {
+    "action": "set",
+    "l1": 32289,
+    "total": 309150,
+    "source": {
+      "name": "DSEC Macau — 2021 Population Census",
+      "year": 2021,
+      "url": "https://www.dsec.gov.mo/Censos2021/en-US/#home"
+    },
+    "note": "Stage 2 carry-over: 2021 Macau Census 4.7% usual Mandarin (l1) and 45.0% able to speak Mandarin (total) scaled to WB pop vs CLDR 5%"
+  },
+  "MLI:kao": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Kassonke language)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/Kassonke_language"
+    },
+    "note": "JP 1.11M in Mali aligns with 2.5M Kassonke speakers across West Africa vs outdated CLDR 245k"
+  },
+  "MMR:pce": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Palaung language)",
+      "year": 1982,
+      "url": "https://en.wikipedia.org/wiki/Palaung_language"
+    },
+    "note": "JP pce (297k) + rbb (161k) = 458k aligns with ~560k total Palaung speakers"
+  },
+  "MMR:rbb": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Palaung language)",
+      "year": 1982,
+      "url": "https://en.wikipedia.org/wiki/Palaung_language"
+    },
+    "note": "JP pce (297k) + rbb (161k) = 458k aligns with ~560k total Palaung speakers"
+  },
+  "MOZ:nya": {
+    "action": "keep_default",
+    "source": {
+      "name": "INE Mozambique — 2017 Population Census (via Wikipedia: Languages of Mozambique)",
+      "year": 2017,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Mozambique"
+    },
+    "note": "JP 1.834M matches 2017 Mozambique INE Census 1,836,323 Cinyanja speakers vs undercounted CLDR 900k"
+  },
+  "MOZ:tso": {
+    "action": "set",
+    "l1": 2978332,
+    "total": 2978332,
+    "source": {
+      "name": "INE Mozambique — 2017 Population Census (via Wikipedia: Languages of Mozambique)",
+      "year": 2017,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Mozambique"
+    },
+    "note": "2017 Mozambique Census 8.6% Xitsonga/Xichangana scaled to WB pop (avoids JP 17.2% overcount)"
+  },
+  "MUS:eng": {
+    "action": "set",
+    "l1": 15946,
+    "total": 204059,
+    "source": {
+      "name": "Statistics Mauritius — 2022 Housing and Population Census (via Wikipedia: List of countries by English-speaking population)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "2022 Mauritius Census: 1.28% L1 and 16.38% total English speakers scaled to WB pop; CLDR 72% was heavily inflated"
+  },
+  "MUS:fra": {
+    "action": "keep_default",
+    "source": {
+      "name": "OIF Survey (via Wikipedia: Geographical distribution of French speakers)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/Geographical_distribution_of_French_speakers"
+    },
+    "note": "OIF survey 72.65% French speakers in Mauritius matches CLDR 73%"
+  },
+  "MWI:eng": {
+    "action": "set",
+    "l1": 13000,
+    "total": 844556,
+    "source": {
+      "name": "David Crystal (2003) — List of countries by English-speaking population (Wikipedia)",
+      "year": 2003,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "Crystal (2003) ~3.9% (3.88%) scaled to WB pop; CLDR 63% copied general literacy; l1 from JP"
+  },
+  "MYS:dtp": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Kadazan-Dusun language)",
+      "year": 2010,
+      "url": "https://en.wikipedia.org/wiki/Kadazan-Dusun_language"
+    },
+    "note": "CLDR 199k aligns with 260k Central Dusun native speakers (2010) vs JP 539k ethnic Kadazandusun total"
+  },
+  "MYS:mal": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Malaysian Malayalis",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Malaysian_Malayalis"
+    },
+    "note": "JP 392k closer to ~344k Malaysian Malayali community vs low CLDR 53k"
+  },
+  "MYS:mbf": {
+    "action": "set",
+    "l1": 2000,
+    "total": 2000,
+    "source": {
+      "name": "Nala Huiying Lee (2014) (via Wikipedia: Baba Malay)",
+      "year": 2014,
+      "url": "https://en.wikipedia.org/wiki/Baba_Malay"
+    },
+    "note": "Baba Malay (aes=5) has ~2,000 native speakers (Lee 2014); JP 287k counted ethnic Peranakan population"
+  },
+  "NGA:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — List of countries by English-speaking population",
+      "year": 2023,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "British Council / OED ~50-53% English in Nigeria"
+  },
+  "NGA:ibb": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Ibibio language",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Ibibio_language"
+    },
+    "note": "JP 7.22M closer to Ethnologue (~6.3M L1 + 4.5M L2) than outdated CLDR 3.26M"
+  },
+  "NLD:deu": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 386 (Europeans and their Languages)",
+      "year": 2012,
+      "url": "https://europa.eu/eurobarometer/surveys/detail/1049"
+    },
+    "note": "Eurobarometer Netherlands ~71% German"
+  },
+  "NLD:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 540 (Europeans and their Languages)",
+      "year": 2024,
+      "url": "https://europa.eu/eurobarometer/surveys/detail/2979"
+    },
+    "note": "Eurobarometer Netherlands ~90% English"
+  },
+  "NPL:gvr": {
+    "action": "set",
+    "l1": 380000,
+    "total": 380000,
+    "source": {
+      "name": "NSO Nepal — 2021 Census (via Wikipedia: Gurung language)",
+      "year": 2021,
+      "url": "https://en.wikipedia.org/wiki/Gurung_language"
+    },
+    "note": "2021 Nepal Census 380,000 Gurung native speakers (between CLDR 86k and JP 576k ethnic)"
+  },
+  "NPL:taj": {
+    "action": "set",
+    "l1": 1018484,
+    "total": 1018484,
+    "source": {
+      "name": "NSO Nepal — 2021 Population Census (via Wikipedia: 2021 Nepal census)",
+      "year": 2021,
+      "url": "https://en.wikipedia.org/wiki/2021_Nepal_census"
+    },
+    "note": "2021 Nepal Census 1,423,075 total Tamang mother-tongue speakers minus CLDR tdg Western Tamang (404,591) to avoid double-counting"
+  },
+  "NPL:thl": {
+    "action": "use_cldr",
+    "source": {
+      "name": "NSO Nepal — 2021 Population Census (via Wikipedia: 2021 Nepal census)",
+      "year": 2021,
+      "url": "https://en.wikipedia.org/wiki/2021_Nepal_census"
+    },
+    "note": "CLDR splits 2021 Census 1.71M Tharu across thl+thq+thr+tkt (~1.38M); keeping CLDR 593k for thl avoids double-counting JP 2.13M total"
+  },
+  "NZL:mri": {
+    "action": "set",
+    "l1": 50000,
+    "total": 186000,
+    "source": {
+      "name": "Stats NZ — 2018 Census (via Wikipedia: Maori language)",
+      "year": 2018,
+      "url": "https://en.wikipedia.org/wiki/M%C4%81ori_language"
+    },
+    "note": "2018 NZ Census 186,000 Maori speakers (50,000 well/very well); JP 666k counts total ethnic Maori population"
+  },
+  "PAK:eng": {
+    "action": "set",
+    "l1": 0,
+    "total": 125634582,
+    "source": {
+      "name": "Euromonitor / British Council — List of countries by English-speaking population (Wikipedia)",
+      "year": 2010,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "CLDR 50% aligns with Euromonitor 48.91% comprehension indicator; l1=0 since JP has no L1 row"
+  },
+  "PAK:pan": {
+    "action": "drop",
+    "source": {
+      "name": "SIL ISO 639-3 — pan (Panjabi)",
+      "year": 2024,
+      "url": "https://iso639-3.sil.org/code/pan"
+    },
+    "note": "CLDR bug: pan is Eastern Indian Panjabi; PAK already has pnb=87.9M in JP (link PAN<->PNB in edges.json)"
+  },
+  "PAK:urd": {
+    "action": "set",
+    "l1": 22249307,
+    "total": 238705706,
+    "source": {
+      "name": "Pakistan Bureau of Statistics — 7th Population and Housing Census (via Wikipedia)",
+      "year": 2023,
+      "url": "https://en.wikipedia.org/wiki/2023_Pakistani_census"
+    },
+    "note": "2023 PBS Census 9.25% Urdu mother tongue (22.25M L1); CLDR 95% total (no PBS L2 census)"
+  },
+  "PER:qxw": {
+    "action": "set",
+    "l1": 25000,
+    "total": 25000,
+    "source": {
+      "name": "Wikipedia — Wanka Quechua",
+      "year": 1962,
+      "url": "https://en.wikipedia.org/wiki/Wanka_Quechua"
+    },
+    "note": "Shawsha (Jauja) Wanka Quechua (aes=4) ~25,000 cited speakers vs JP 103k ethnic inflation"
+  },
+  "PHL:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "Social Weather Stations — List of countries by English-speaking population (Wikipedia)",
+      "year": 2023,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "SWS surveys ~50-70%+ English comprehension/proficiency in Philippines"
+  },
+  "PHL:fil": {
+    "action": "set",
+    "l1": 0,
+    "total": 69506202,
+    "source": {
+      "name": "Wikipedia — Filipino language",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Filipino_language"
+    },
+    "note": "CLDR 60% national lingua franca; l1=0 since native L1 speakers are counted under PHL:tgl (37M in JP; link FIL<->TGL in edges.json)"
+  },
+  "PNG:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "PNG NSO — 2011 Census (via Wikipedia: List of countries by English-speaking population)",
+      "year": 2011,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "CLDR 50% conservative vs 2011 PNG Census 70.43% of 10+ literate in Standard English (excl. Tok Pisin)"
+  },
+  "PRY:spa": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Languages of Paraguay",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Paraguay"
+    },
+    "note": "CLDR 67% aligns with Paraguay census (~68.2% Spanish speakers alongside Guarani)"
+  },
+  "RUS:kaz": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Rosstat — 2010 Russian Census (via Wikipedia)",
+      "year": 2010,
+      "url": "https://en.wikipedia.org/wiki/2010_Russian_census"
+    },
+    "note": "CLDR 287k active Kazakh speakers in Russia vs JP 588k ethnic Kazakh total (648k ethnic in 2010 Census)"
+  },
+  "RUS:kbd": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Rosstat — 2010 Russian Census (via Wikipedia: Languages of Russia)",
+      "year": 2010,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Russia"
+    },
+    "note": "CLDR 488k matches 2010 Russian Census ~517k-590k Kabardian speakers; JP 1.09M is 2x inflated"
+  },
+  "RUS:mhr": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Rosstat — 2010 Russian Census (via Wikipedia: Mari language)",
+      "year": 2010,
+      "url": "https://en.wikipedia.org/wiki/Mari_language"
+    },
+    "note": "CLDR 273k aligns with 2010 Census 318k Meadow/Eastern Mari speakers vs JP 571k ethnic Mari"
+  },
+  "RUS:pnt": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Wikipedia — Pontic Greek",
+      "year": 2009,
+      "url": "https://en.wikipedia.org/wiki/Pontic_Greek"
+    },
+    "note": "CLDR 57k aligns with Russia's ~85k total ethnic Greek population vs inflated JP 357k"
+  },
+  "SAU:ars": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Najdi Arabic",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Najdi_Arabic"
+    },
+    "note": "JP 11.87M (33.6%) matches central Saudi/Riyadh Najdi Arabic vs outdated CLDR 3%"
+  },
+  "SDN:eng": {
+    "action": "drop",
+    "source": {
+      "name": "Wikipedia — Languages of Sudan",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Sudan"
+    },
+    "note": "CLDR 61% is pre-2011 South Sudan constitutional/literacy artifact; EF EPI Very Low, no Ethnologue/census mass speaker count"
+  },
+  "SGP:eng": {
+    "action": "set",
+    "l1": 2912785,
+    "total": 4479954,
+    "source": {
+      "name": "Singapore Department of Statistics — 2020 Population Census (via Wikipedia)",
+      "year": 2020,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "2020 Singapore Census: 48.25% English primary home language (l1) and 74.21% total speakers scaled to WB pop"
+  },
+  "SGP:nan": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Wikipedia — Languages of Singapore",
+      "year": 2020,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Singapore"
+    },
+    "note": "CLDR 350k (5.8%) reflects active Hokkien/Teochew home speakers; JP 1.79M counts ethnic Min Nan Singaporeans who now speak English/Mandarin"
+  },
+  "SGP:yue": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Wikipedia — Languages of Singapore",
+      "year": 2020,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Singapore"
+    },
+    "note": "CLDR 127k (2.1%) reflects active Cantonese home speakers; JP 437k counts ethnic Cantonese Singaporeans"
+  },
+  "SSD:nus": {
+    "action": "keep_default",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Nuer language)",
+      "year": 2017,
+      "url": "https://en.wikipedia.org/wiki/Nuer_language"
+    },
+    "note": "JP 1.47M aligns with 1.7M Nuer speakers across South Sudan and Ethiopia vs outdated CLDR 669k"
+  },
+  "SVN:eng": {
+    "action": "set",
+    "l1": 0,
+    "total": 1255166,
+    "source": {
+      "name": "European Commission — Special Eurobarometer 386 (via Wikipedia: List of countries by English-speaking population)",
+      "year": 2012,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "Eurobarometer Slovenia 59.02% English matches CLDR 59%; l1=0 since JP has no L1 row"
+  },
+  "SVN:hrv": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 386 (Europeans and their Languages)",
+      "year": 2012,
+      "url": "https://europa.eu/eurobarometer/surveys/detail/1049"
+    },
+    "note": "Special Eurobarometer 386 measured 61% of Slovenians able to converse in Croatian"
+  },
+  "SWE:eng": {
+    "action": "keep_default",
+    "source": {
+      "name": "European Commission — Special Eurobarometer 540 (Europeans and their Languages)",
+      "year": 2024,
+      "url": "https://europa.eu/eurobarometer/surveys/detail/2979"
+    },
+    "note": "Eurobarometer Sweden ~86% English"
+  },
+  "SWZ:eng": {
+    "action": "set",
+    "l1": 0,
+    "total": 599040,
+    "source": {
+      "name": "David Crystal (2003) — List of countries by English-speaking population (Wikipedia)",
+      "year": 2003,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "Crystal (2003) 48.20% English speakers in Eswatini scaled to WB pop; CLDR 80% copied general literacy; l1=0"
+  },
+  "THA:kdt": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Kuy language)",
+      "year": 2006,
+      "url": "https://en.wikipedia.org/wiki/Kuy_language"
+    },
+    "note": "CLDR 344k closer to ~300k Kuy speakers in Thailand (out of ~450k across Thailand, Laos, Cambodia) than JP 431k"
+  },
+  "TLS:por": {
+    "action": "set",
+    "l1": 0,
+    "total": 550451,
+    "source": {
+      "name": "Observatory of the Portuguese Language / 2015 Census (via Wikipedia: Languages of East Timor)",
+      "year": 2015,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_East_Timor"
+    },
+    "note": "39.3% Portuguese literacy in Timor-Leste scaled to WB pop (~50% among youth 14-24 in 2015 Census); CLDR 59% was high; l1=0"
+  },
+  "TUN:fra": {
+    "action": "set",
+    "l1": 0,
+    "total": 6506868,
+    "source": {
+      "name": "OIF / National Censuses (via Wikipedia: Geographical distribution of French speakers)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/Geographical_distribution_of_French_speakers"
+    },
+    "note": "CLDR 53% matches OIF Tunisia 52-63% French; l1=0 since JP has no L1 row"
+  },
+  "TUR:kmr": {
+    "action": "set",
+    "l1": 10236584,
+    "total": 10236584,
+    "source": {
+      "name": "KONDA Research — Social Structure Survey (via Wikipedia: Languages of Turkey)",
+      "year": 2006,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Turkey"
+    },
+    "note": "KONDA survey 11.97% Kurmanji mother tongue scaled to WB pop (between CLDR 5.5% and JP 16% ethnic sum)"
+  },
+  "TZA:eng": {
+    "action": "set",
+    "l1": 11000,
+    "total": 7660000,
+    "source": {
+      "name": "Tanzania NBS — 2022 Population and Housing Census (via Wikipedia)",
+      "year": 2022,
+      "url": "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
+    },
+    "note": "2022 Tanzania NBS Census 7.66M English-literate (21.67% of 15+, ~11.2% of total pop); l1 from JP"
+  },
+  "TZA:suk": {
+    "action": "set",
+    "l1": 8100000,
+    "total": 8100000,
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Sukuma language)",
+      "year": 2016,
+      "url": "https://en.wikipedia.org/wiki/Sukuma_language"
+    },
+    "note": "Ethnologue 8.1M native Sukuma speakers (between CLDR 5.97M and JP 12.23M ethnic sum)"
+  },
+  "TZA:swh": {
+    "action": "keep_default",
+    "source": {
+      "name": "Wikipedia — Languages of Tanzania",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Tanzania"
+    },
+    "note": "Tanzania national lingua franca (~90% Swahili)"
+  },
+  "TZA:zaj": {
+    "action": "drop",
+    "source": {
+      "name": "Wikipedia — Zaramo language",
+      "year": 2009,
+      "url": "https://en.wikipedia.org/wiki/Zaramo_language"
+    },
+    "note": "JP 1.52M is ethnic Zaramo population; Zaramo (aes=5) is critically endangered with only a few elderly speakers after shift to Swahili"
+  },
+  "UGA:swh": {
+    "action": "use_jp",
+    "source": {
+      "name": "Wikipedia — Languages of Uganda",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Uganda"
+    },
+    "note": "CLDR 75% copied general literacy (~74%) and absurdly exceeded Kenya 66%; no UBOS L2 Swahili census exists"
+  },
+  "UGA:teo": {
+    "action": "set",
+    "l1": 3416031,
+    "total": 3416031,
+    "source": {
+      "name": "UBOS — 2014 Uganda National Population and Housing Census (via Wikipedia: Teso people)",
+      "year": 2014,
+      "url": "https://en.wikipedia.org/wiki/Teso_people"
+    },
+    "note": "2014 UBOS Census 2.364M Iteso (6.83% of 34.6M) scaled to WB pop (between CLDR 3.9% and JP 8.1%)"
+  },
+  "USA:chr": {
+    "action": "set",
+    "l1": 2000,
+    "total": 2000,
+    "source": {
+      "name": "Cherokee Tri-Council Survey (via Wikipedia: Cherokee language)",
+      "year": 2019,
+      "url": "https://en.wikipedia.org/wiki/Cherokee_language"
+    },
+    "note": "2018-2019 Tri-Council survey counted 1,520-2,100 fluent native Cherokee speakers; JP 322k counts enrolled tribal citizens"
+  },
+  "ZMB:leb": {
+    "action": "use_cldr",
+    "source": {
+      "name": "Ethnologue (via Wikipedia: Lala-Bisa language)",
+      "year": 2010,
+      "url": "https://en.wikipedia.org/wiki/Lala-Bisa_language"
+    },
+    "note": "CLDR 597k closer to 350k Lala-Bisa speakers in Zambia (2010) than inflated JP 1.43M"
+  }
+}

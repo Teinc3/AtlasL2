@@ -19,10 +19,10 @@ flowchart LR
 Fetches and caches static open sources, builds canonical language and territory spines, and emits uniform per-source observations with raw codes and diagnostic flags intact. No conflicts or macrolanguages are resolved here.
 
 ### Step 2 — Macrolanguage & Entity Resolution
-Applies deterministic macrolanguage routing keyed by `(code, script, country)`, resolves remaining unmapped codes via alias lookup and closed-world LLM selection from country-valid candidates, and filters to individual living ISO 639-3 languages.
+Applies deterministic macrolanguage routing from `macrolanguage_policy.json` keyed by `(code, script, country)`, deduplicates multi-script and retirement collisions, and filters to individual living ISO 639-3 languages.
 
 ### Step 3 — Conflict Reconciliation, Guardrails & Triage
-Reconciles multi-source overlaps by source tier, applies endangerment guards to ethnic-proxy speaker estimates and hard population ceilings, runs targeted search grounding only on major lingua-franca gaps, and routes ambiguous or divergent rows through a CLI triage log.
+Rescales CLDR totals to World Bank territory populations, drops Joshua Project–only extinct rows (`aes_level === 6`), flags divergent or endangered pairs, and replays checked-in `reconcile_decisions.json` overrides with cited `source` metadata.
 
 ### Step 4 — Runtime Compilation
 Exports clean country/language metadata and speaker matrices for the server's in-memory CSR engine, plus a read-only SQLite store for cold provenance lookups.
@@ -123,3 +123,45 @@ Collapses duplicate `(source_id, country_iso3, iso3)` rows created by multi-scri
 | `resolved/languages.json` | Living individual ISO 639-3 language spine |
 | `resolved/territories.json` | Territory spine with backfilled display names |
 | `resolved/observations.json` | Deduplicated per-source `(country, language)` observations on living individual codes |
+
+## Step 3 Architecture
+
+### Inputs
+
+| Source | Role |
+|---|---|
+| `resolved/languages.json` | Living ISO 639-3 metadata and Glottolog endangerment levels (`aes_level`) |
+| `resolved/territories.json` | Canonical territory populations used for rescaling and hard caps |
+| `resolved/observations.json` | Deduplicated per-source `(country, language)` observations |
+| `reconcile_decisions.json` | Checked-in manual overrides with verified `source` citations |
+
+### Transforms
+
+#### Rescaling, Extinct Guard & Default Merge
+Groups observations by `(country_iso3, iso3)`, drops Joshua Project–only extinct rows (`aes_level === 6`, preserving CLDR revived rows such as `GBR:cor`, `IMN:glv`), rescales CLDR totals from `population_pct` against World Bank territory population, and clamps every total to territory population. Standard Arabic (`arb`) is forced L2-only (`l1 = 0`, `l2 = total`); all other pairs default to `total = max(cldr, jp)` and `l1 = jp ?? total`.
+
+#### Conflict Flagging
+Unresolved pairs matching any guardrail are queued as pending conflicts (sorted descending by `total`) rather than silently trusted:
+
+| Flag | Rule | Example |
+|---|---|---|
+| `jp_gt_cldr` | `jp >= 2 × cldr` and `jp - cldr >= 250k` | `IND:urd` (JP `150M` ethnic vs CLDR `72.5M`) |
+| `aes_endangered` | `aes=4` with `>= 100k`, or `aes=5` with `>= 50k` | `CHN:mnc` (JP `148k` vs `~20` Manchu speakers) |
+| `cldr_high_l2` | `cldr >= 50%`, `jp < 5%`, `pop >= 1M`, `iso3 != arb` | `BDI:fra` (CLDR `59%` vs OIF `9%`) |
+
+#### Decision Overrides
+Applies checked-in entries from `reconcile_decisions.json` before emitting records. Validation fails closed: `action: "set"` requires a valid `source: { name, year, url }`.
+
+| Action | Behavior | Example |
+|---|---|---|
+| `keep_default` | Accepts default merge and clears pending flags | `NLD:eng`, `KEN:swh`, `BIH:srp` |
+| `use_cldr` | Uses CLDR total (`l1 = min(jp, total)`) | `BEL:vls`, `ESP:eus`, `SGP:nan` |
+| `use_jp` | Uses Joshua Project total as L1 (`l2 = 0`) | `UGA:swh`, `IND:gom`, `IND:knn` |
+| `set` | Overrides `l1` and/or `total` (clamped) from a cited source | `PAK:urd`, `TZA:eng`, `JPN:ryu`, `HKG:cmn` |
+| `drop` | Removes the pair from output | `PAK:pan`, `SDN:eng`, `ALB:aln`, `TZA:zaj` |
+
+### Reconciled Output
+
+| File | Contents |
+|---|---|
+| `reconciled/observations.json` | Single canonical `(country, language)` speaker record (`l1`, `l2`, `total`, `sources`, `decision`) |

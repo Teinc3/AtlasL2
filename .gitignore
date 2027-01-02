@@ -31,3 +31,4 @@ dist-ssr
 !/data/sources/
 /data/sources/*
 !/data/sources/macrolanguage_policy.json
+!/data/sources/reconcile_decisions.json
